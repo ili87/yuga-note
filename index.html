@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>육아 수첩</title>
+<meta name="description" content="임신 준비부터 초등까지 — 정부·지자체 지원금과 시기별 할 일, 준비물, 나들이 정보를 한곳에 정리한 비공식 참고 가이드">
+<meta name="theme-color" content="#2C6E58" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121613" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="육아 수첩">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --ground:#F7F3EC;
+  --card:#FFFFFF;
+  --fill:#F4EFE5;
+  --fill-2:#EEF4EF;
+  --text:#1C2420;
+  --quiet:#56615A;
+  --faint:#7A827B;
+  --key:#2C6E58;
+  --on-key:#FFFFFF;
+  --key-soft:#E3F0E8;
+  --coral:#B0452D;
+  --coral-soft:#FBEAE3;
+  --mint:#1B705D;
+  --mint-soft:#E1F2EC;
+  --amber:#7A5A00;
+  --amber-soft:#FBF1D9;
+  --danger:#A3241C;
+  --tab-bg:rgba(255,255,255,.94);
+  --r-lg:20px;
+  --r-md:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#121613;
+    --card:#1C211D;
+    --fill:#262C27;
+    --fill-2:#1F2B25;
+    --text:#F0F3EE;
+    --quiet:#B3BDB5;
+    --faint:#7C877F;
+    --key:#8FD3B8;
+    --on-key:#0F231B;
+    --key-soft:#1E332B;
+    --coral:#F09A82;
+    --coral-soft:#3A241E;
+    --mint:#8AD6C2;
+    --mint-soft:#17332D;
+    --amber:#E8C46B;
+    --amber-soft:#332B15;
+    --danger:#F28B82;
+    --tab-bg:rgba(28,33,29,.94);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--ground);color:var(--text)}
+html{overflow-x:hidden}
+body{
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:15px;line-height:1.5;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;overflow-wrap:break-word;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit}
+a{color:var(--key)}
+img{max-width:100%}
+.app{max-width:760px;margin:0 auto;padding:8px 14px calc(96px + env(safe-area-inset-bottom))}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 10px}
+.top > div{min-width:0}
+.top h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+.top .sub{margin:2px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.4}
+.icon-btn{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:var(--card);color:var(--text);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s ease-out}
+.icon-btn:active{transform:scale(.94)}
+
+/* cards */
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px}
+
+/* profile */
+.profile{padding:0;overflow:hidden}
+.profile-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:60px;padding:12px 16px;border:0;background:transparent;text-align:left;cursor:pointer}
+.ps-left{min-width:0;display:flex;flex-direction:column;gap:4px}
+.ps-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:var(--key-soft);color:var(--key);font-size:11.5px;font-weight:700;line-height:1.5}
+.ps-main{font-size:14px;font-weight:700;line-height:1.4;min-width:0}
+.ps-sub{font-size:12px;color:var(--quiet);line-height:1.45;min-width:0}
+.ps-edit{flex:none;font-size:12.5px;font-weight:700;color:var(--key);white-space:nowrap}
+.profile-form{padding:0 16px 16px;display:grid;gap:14px}
+.profile.collapsed .profile-form{display:none}
+.field{display:grid;gap:6px;min-width:0}
+.flabel{font-size:12.5px;font-weight:700;color:var(--quiet);line-height:1.4}
+.hint{margin:0;font-size:11.5px;color:var(--quiet);line-height:1.5}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+input[type=date],input[type=text],select{width:100%;min-width:0;height:46px;border:0;border-radius:12px;background:var(--fill);color:var(--text);font:inherit;font-size:15px;padding:0 12px;outline:none;appearance:none;-webkit-appearance:none}
+input::placeholder{color:var(--faint)}
+input:focus-visible,select:focus-visible{box-shadow:0 0 0 2px var(--key)}
+select{padding-right:30px;cursor:pointer}
+.sel-wrap{position:relative;min-width:0}
+.sel-wrap::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--quiet);border-bottom:2px solid var(--quiet);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg-btn{flex:1 1 0;min-width:0;min-height:46px;padding:4px 6px;border:0;border-radius:12px;background:var(--fill);color:var(--text);font-size:13px;font-weight:600;line-height:1.3;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s ease-out}
+.seg-btn small{font-size:11px;font-weight:600;color:var(--quiet);line-height:1.3}
+.seg-btn[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.seg-btn[aria-pressed="true"] small{color:var(--on-key);opacity:.85}
+.seg-btn:active{transform:scale(.97)}
+.tip-btn{align-self:flex-start;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--fill);color:var(--key);font-size:12px;font-weight:700;cursor:pointer}
+.tipbox{margin:0;padding:10px 12px;border-radius:12px;background:var(--fill-2);font-size:12px;color:var(--text);line-height:1.55}
+.pf-actions{display:flex;gap:8px;padding-top:2px}
+.btn-key{flex:1;min-height:46px;border:0;border-radius:12px;background:var(--key);color:var(--on-key);font-size:14px;font-weight:700;cursor:pointer;padding:0 16px;transition:transform .12s ease-out}
+.btn-key:active{transform:scale(.98)}
+.btn-soft{min-height:44px;border:0;border-radius:12px;background:var(--fill);color:var(--text);font-size:13.5px;font-weight:600;cursor:pointer;padding:0 14px}
+.btn-soft:active{transform:scale(.98)}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tab-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -6px 20px rgb(0 0 0 / .07);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 8px 4px}
+.tab{min-height:56px;min-width:0;border:0;background:transparent;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 2px;font-size:11px;font-weight:700;letter-spacing:-.02em;color:var(--quiet);cursor:pointer;transition:transform .12s ease-out}
+.tab > span:last-child{white-space:nowrap;line-height:1.25}
+.tab .ti{font-size:18px;line-height:1}
+.tab[aria-selected="true"]{color:var(--key);background:var(--key-soft)}
+.tab:active{transform:scale(.96)}
+.tab-panel[hidden]{display:none}
+
+/* section headings */
+.sec-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 2px 6px}
+.sec-h h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.sec-note{margin:0 2px 10px;font-size:12.5px;color:var(--quiet);line-height:1.55}
+
+/* hero */
+.hero{position:relative;border-radius:22px;padding:18px 18px 16px;margin-bottom:12px;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.16), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(143,211,184,.22), transparent 60%), #1D3B33;
+}
+.hero-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.hero .hb{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:rgb(255 255 255 / .18);color:#fff;font-size:11.5px;font-weight:700;line-height:1.5}
+.hero .hb.est{background:#fff;color:#173B32}
+.hero-label{margin:0;font-size:13px;color:rgb(255 255 255 / .82)}
+.hero-total{margin:2px 0 0;font-size:38px;font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.hero-total .u{font-size:.55em;font-weight:700;margin-left:4px;color:rgb(255 255 255 / .86)}
+.hero-sub{margin:4px 0 0;font-size:12.5px;color:rgb(255 255 255 / .82);line-height:1.5}
+.hero-break{list-style:none;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:rgb(255 255 255 / .13);display:grid;gap:6px}
+.hero-break li{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.45}
+.hero-break li span{color:rgb(255 255 255 / .82);min-width:0}
+.hero-break li b{white-space:nowrap}
+.hero-break li.total-row{margin-top:2px;padding-top:6px;border-top:1px solid rgb(255 255 255 / .22);font-weight:700}
+.hero-foot{margin:10px 0 0;font-size:11.5px;color:rgb(255 255 255 / .8);line-height:1.55}
+.hero-cta{margin-top:12px;min-height:44px;border:0;border-radius:12px;padding:0 16px;background:#fff;color:#173B32;font-size:14px;font-weight:700;cursor:pointer}
+.hero-cta:active{transform:scale(.98)}
+
+/* now card */
+.now-card{padding:10px 16px 6px}
+.now-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 2px}
+.now-head h2{margin:0;font-size:15px;font-weight:800}
+.now-stage{font-size:11.5px;color:var(--key);font-weight:700;background:var(--key-soft);padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.now-list{display:grid}
+.now-empty{margin:6px 0 8px;font-size:13px;color:var(--quiet);line-height:1.5}
+
+/* checkbox rows */
+.chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 0;cursor:pointer;position:relative}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.cbox{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--quiet);display:inline-flex;align-items:center;justify-content:center;transition:background .12s ease-out,border-color .12s ease-out}
+.chk input:checked + .cbox{background:var(--key);border-color:var(--key)}
+.chk input:checked + .cbox::after{content:"";width:11px;height:6px;border-left:2.5px solid var(--on-key);border-bottom:2.5px solid var(--on-key);transform:rotate(-45deg) translateY(-1px)}
+.chk input:focus-visible + .cbox{box-shadow:0 0 0 2px var(--key)}
+.ctext{font-size:14px;line-height:1.5;padding-top:1px;min-width:0;flex:1}
+.chk input:checked ~ .ctext{color:var(--quiet)}
+
+/* benefit cards */
+.bgrid{display:grid;gap:10px}
+.bcard{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.b-open{display:block;width:100%;border:0;background:transparent;text-align:left;padding:16px 16px 8px;cursor:pointer;transition:transform .12s ease-out}
+.b-open:active{transform:scale(.985)}
+.b-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
+.b-name{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.st{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
+.st-ok{background:var(--mint-soft);color:var(--mint)}
+.st-plan{background:var(--coral-soft);color:var(--coral)}
+.st-local{background:var(--amber-soft);color:var(--amber)}
+.b-amt{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:var(--text)}
+.b-amt.sm{font-size:19px}
+.b-amt .per{font-size:.58em;font-weight:700;color:var(--quiet);margin-left:2px}
+.b-sub{display:block;margin-top:2px;font-size:12.5px;color:var(--quiet);line-height:1.5}
+.b-desc{display:block;margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--text)}
+.b-meta{display:grid;gap:4px;margin-top:10px}
+.b-meta span{display:flex;gap:8px;font-size:12.5px;line-height:1.5}
+.b-meta .k{flex:none;color:var(--quiet);width:58px}
+.b-meta .v{color:var(--text);min-width:0;flex:1}
+.b-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.tag{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--key-soft);color:var(--key);line-height:1.5}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.b-more{margin-left:auto;font-size:11.5px;color:var(--quiet);white-space:nowrap;font-weight:600}
+.b-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px 8px;margin-top:auto}
+.pill-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;background:var(--fill);color:var(--key);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.b-foot .chk{min-height:44px;padding:0 0 0 4px;align-items:center}
+.bcard.muted .b-amt{color:var(--quiet)}
+
+/* local */
+.local-card{padding:16px}
+.local-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.ltypes{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ltypes li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.55}
+.ltypes li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--key)}
+.ask-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-top:12px;padding:8px 14px;border-radius:14px;background:var(--key);color:var(--on-key);font-size:14px;font-weight:700;text-align:center;text-decoration:none;transition:transform .12s ease-out}
+.ask-btn:active{transform:scale(.98)}
+.ask-note{margin:6px 2px 0;font-size:11.5px;color:var(--quiet);line-height:1.55}
+.lcards{display:grid;gap:8px;margin-top:12px}
+.lcard{position:relative;background:var(--fill);border-radius:14px;padding:12px 46px 12px 14px;min-width:0}
+.lcard b{font-size:14px}
+.lcard .l-amt{display:inline-block;margin-left:6px;font-size:13px;font-weight:800;color:var(--key)}
+.lcard p{margin:3px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.del-btn{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;color:var(--quiet);font-size:15px;cursor:pointer;border-radius:12px}
+.l-empty{margin:10px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.ladd{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--fill)}
+.ladd .row2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.err{margin:0;font-size:12px;color:var(--danger);min-height:0;line-height:1.4}
+
+/* timeline */
+.tl-now{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.tl-now p{margin:0;font-size:13px;color:var(--quiet);line-height:1.5;min-width:0;flex:1}
+.tl-now b{color:var(--text)}
+.earlier-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:14px;background:var(--fill);color:var(--text);font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.stage{background:var(--card);border-radius:20px;margin-bottom:10px;overflow:hidden}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:58px;padding:12px 14px;border:0;background:transparent;text-align:left;cursor:pointer}
+.stage-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stage-title b{font-size:15.5px;font-weight:800;line-height:1.35}
+.stage-title small{font-size:11.5px;color:var(--quiet)}
+.stage-right{display:flex;align-items:center;gap:6px;flex:none}
+.stage-prog{font-size:12px;color:var(--quiet);font-weight:700;white-space:nowrap}
+.chev{width:8px;height:8px;border-right:2px solid var(--quiet);border-bottom:2px solid var(--quiet);transform:rotate(45deg);transition:transform .15s ease-out;margin-left:2px;flex:none}
+.stage.open .chev{transform:rotate(-135deg)}
+.stage-body{padding:0 14px 12px}
+.badge-now{display:inline-flex;padding:2px 7px;border-radius:999px;background:var(--key);color:var(--on-key);font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
+.badge-twin{display:inline-flex;padding:2px 7px;border-radius:999px;background:var(--coral-soft);color:var(--coral);font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
+.prog{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+.prog .bar{flex:1;height:6px;border-radius:999px;background:var(--fill);overflow:hidden}
+.prog .bar i{display:block;height:100%;border-radius:999px;background:var(--key)}
+.prog span{font-size:11.5px;color:var(--quiet);font-weight:700;white-space:nowrap}
+.tl-sec{margin-top:12px}
+.tl-sec h4{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:12.5px;font-weight:800;color:var(--key);line-height:1.4}
+.tl-sec .chk-list{display:grid}
+.tl-sec .chk{padding:8px 0;min-height:44px}
+.tl-sec .ctext{font-size:13.5px}
+.twin-note{margin:6px 0 8px;padding:10px 12px;border-radius:12px;background:var(--coral-soft);color:var(--coral);font-size:12.5px;line-height:1.55;font-weight:700}
+.mul-tag{display:inline-flex;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--coral-soft);color:var(--coral);font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px}
+
+/* checklist */
+.ck-sum{background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:10px}
+.ck-sum h2{margin:0 0 6px;font-size:15px;font-weight:800}
+.ck-sum p{margin:0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.ck-cat{background:var(--card);border-radius:20px;margin-bottom:10px;overflow:hidden}
+.ck-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:12px 14px 6px;border:0;background:transparent;text-align:left;cursor:pointer}
+.ck-head .pic{width:34px;height:34px;object-fit:contain;flex:none}
+.ck-head h3{margin:0;font-size:15.5px;font-weight:800;flex:1;min-width:0;line-height:1.35}
+.ck-head .stage-prog{flex:none}
+.ck-body{padding:0 14px 10px;display:grid}
+.ck-body[hidden]{display:none}
+.ck-body .chk{padding:8px 0}
+.ck-body .ctext{font-size:13.5px}
+.ck-add{display:grid;gap:8px;margin-bottom:10px}
+.ck-add .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ck-add-row{display:flex;gap:8px;align-items:center}
+.ck-add-row input{flex:1;min-width:0}
+.ck-add-row .btn-key{flex:none;min-height:46px;padding:0 14px;font-size:13.5px}
+.del-mini{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--quiet);font-size:15px;cursor:pointer}
+.nobuy{background:var(--amber-soft);border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.nobuy h3{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--amber)}
+.nobuy .nb-sub{margin:0 0 8px;font-size:12px;color:var(--amber);line-height:1.5;opacity:.95}
+.nobuy ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.nobuy li{position:relative;padding-left:16px;font-size:13px;line-height:1.55;color:var(--text)}
+.nobuy li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.nobuy li b{color:var(--amber)}
+
+.ckgrid{display:grid;gap:0}
+.ck-custom-row{display:flex;align-items:center;gap:2px}
+.ck-custom-row .chk{flex:1;min-width:0}
+.ck-cat.closed .chev{transform:rotate(-135deg)}
+.chk-card{background:var(--card);border-radius:20px;padding:6px 16px;margin-bottom:10px}
+
+/* tips / faq */
+.faq{background:var(--card);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:12px 14px;font-size:14.5px;font-weight:700;cursor:pointer;line-height:1.45}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--quiet);border-bottom:2px solid var(--quiet);transform:rotate(45deg);transition:transform .15s ease-out}
+.faq[open] summary::after{transform:rotate(-135deg)}
+.faq-body{padding:0 14px 14px;font-size:13.5px;line-height:1.65;color:var(--text)}
+.faq-body p{margin:0 0 8px}
+.faq-body p:last-child{margin-bottom:0}
+.faq-body ul{margin:0 0 8px;padding-left:18px}
+.cmp{background:var(--card);border-radius:16px;padding:4px 12px 10px;margin-bottom:10px}
+.cmp-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:8px;padding:9px 2px;font-size:12.5px;line-height:1.5}
+.cmp-row.head{font-size:11.5px;font-weight:700;color:var(--quiet);padding-top:12px}
+.cmp-row span{min-width:0}
+.cmp-row b{font-weight:700}
+.cmp-row.group{display:block;font-size:12px;font-weight:700;color:var(--key);padding-top:12px}
+.tbl{background:var(--card);border-radius:16px;padding:4px 12px 10px;margin-bottom:10px}
+.tbl-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:8px 2px;font-size:13px;line-height:1.5}
+.tbl-row.head{font-size:11.5px;font-weight:700;color:var(--quiet)}
+.two-col{display:grid;gap:10px;margin-bottom:10px}
+.two-col .card{min-width:0}
+.two-col h3{margin:0 0 6px;font-size:14px;font-weight:800}
+.two-col ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.two-col li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.55}
+.two-col li::before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--key)}
+.site-grid{display:grid;gap:8px}
+.site{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:10px 14px;border-radius:16px;background:var(--card);text-decoration:none;color:var(--text);transition:transform .12s ease-out}
+.site:active{transform:scale(.98)}
+.site b{font-size:14.5px}
+.site span{font-size:12px;color:var(--quiet)}
+.site .go{color:var(--key);font-weight:700;font-size:12px;margin-top:2px}
+.baseline{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:14px}
+.baseline h3{margin:0 0 4px;font-size:14.5px;font-weight:800}
+.baseline p{margin:0 0 8px;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.baseline .ask-btn{margin-top:4px}
+.footnote{margin:14px 2px 0;font-size:12px;color:var(--quiet);line-height:1.65}
+
+/* outing */
+.ev-hero{padding:16px}
+.ev-ctx{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ev-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:4px 10px;border-radius:999px;background:var(--fill-2);color:var(--text);font-size:12px;font-weight:700;line-height:1.5}
+.ev-chip.miss{background:var(--amber-soft);color:var(--amber)}
+.ev-chip.twin{background:var(--coral-soft);color:var(--coral)}
+.ev-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:12.5px;font-weight:700;line-height:1.5}
+.ev-hint span{min-width:0}
+.ev-hint button{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--card);color:var(--amber);font-size:12.5px;font-weight:700;cursor:pointer}
+.ev-hint button:active{transform:scale(.97)}
+.ev-empty{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--fill);font-size:12.5px;color:var(--quiet);line-height:1.6}
+.ev-saved-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 2px 8px;font-size:13.5px;font-weight:800}
+.ev-saved-head span{font-size:11.5px;font-weight:700;color:var(--quiet)}
+.ev-list{display:grid;gap:10px}
+.ev-card{position:relative;display:grid;gap:6px;min-width:0;padding:14px 14px 12px;border-radius:16px;background:var(--fill)}
+.ev-card h3{margin:0;padding-right:40px;font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.ev-del{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--quiet);font-size:15px;cursor:pointer}
+.ev-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ev-tag{display:inline-flex;align-items:center;flex:none;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
+.ev-tag.indoor{background:var(--mint-soft);color:var(--mint)}
+.ev-tag.outdoor{background:var(--key-soft);color:var(--key)}
+.ev-tag.both{background:var(--card);color:var(--quiet)}
+.ev-tag.free{background:var(--amber-soft);color:var(--amber)}
+.ev-meta{display:grid;gap:3px}
+.ev-meta span{display:flex;gap:8px;font-size:12.5px;line-height:1.5}
+.ev-meta .k{flex:none;width:60px;white-space:nowrap;color:var(--quiet)}
+.ev-meta .v{flex:1;min-width:0;color:var(--text)}
+.ev-note{margin:2px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.ev-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ev-link{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--key);color:var(--on-key);font-size:13px;font-weight:700;text-decoration:none}
+.ev-link.map{background:var(--card);color:var(--key)}
+.ev-link:active{transform:scale(.98)}
+.ev-text-card{margin-top:12px;padding:14px;border-radius:16px;background:var(--fill)}
+.ev-raw{margin:0;white-space:pre-wrap;font-size:13px;line-height:1.6;color:var(--text)}
+.age-card{background:var(--card);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.age-card summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:56px;padding:12px 14px;font-size:15px;font-weight:800;cursor:pointer;line-height:1.4}
+.age-card summary::-webkit-details-marker{display:none}
+.age-sum{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.age-sum b{font-size:15px;font-weight:800;line-height:1.35}
+.age-sum small{font-size:11.5px;font-weight:600;color:var(--quiet);line-height:1.4}
+.age-card summary::after{content:"";flex:none;width:8px;height:8px;margin-left:2px;border-right:2px solid var(--quiet);border-bottom:2px solid var(--quiet);transform:rotate(45deg);transition:transform .15s ease-out}
+.age-card[open] summary::after{transform:rotate(-135deg)}
+.age-body{padding:0 14px 14px}
+.age-sec{margin-top:10px}
+.age-sec h4{margin:0 0 4px;font-size:12.5px;font-weight:800;color:var(--key);line-height:1.4}
+.age-list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.age-list li{position:relative;padding-left:16px;font-size:13px;line-height:1.55}
+.age-list li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--key)}
+.age-type{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.age-type span:last-child{flex:1;min-width:0}
+.age-body .twin-note{margin:12px 0 0}
+.ev-hero .ask-btn{margin-top:0}
+
+/* modal sheet */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal-back{position:absolute;inset:0;background:rgb(0 0 0 / .5)}
+.sheet{position:relative;width:100%;max-width:600px;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:24px 24px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet-x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;border-radius:14px;background:var(--fill);color:var(--text);font-size:16px;cursor:pointer}
+.d-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;padding-right:44px}
+.d-date{font-size:11.5px;color:var(--quiet);font-weight:600}
+.sheet h2{margin:0 0 4px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.d-amt{margin:0;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.d-est{display:inline-block;margin-left:6px;vertical-align:5px;padding:2px 8px;border-radius:999px;background:var(--coral-soft);color:var(--coral);font-size:11px;font-weight:700;letter-spacing:0;white-space:nowrap}
+.d-sub{margin:4px 0 0;font-size:13px;color:var(--quiet);line-height:1.55}
+.d-list{display:grid;gap:10px;margin:14px 0 0}
+.d-list div{display:grid;gap:2px}
+.d-list dt{font-size:11.5px;font-weight:700;color:var(--quiet)}
+.d-list dd{margin:0;font-size:13.5px;line-height:1.6;color:var(--text)}
+.d-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--amber-soft);color:var(--amber);font-size:12px;line-height:1.55;font-weight:700}
+.d-src{display:grid;gap:8px;margin-top:14px}
+.src-link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:9px 14px;border-radius:14px;background:var(--key);color:var(--on-key);font-size:13.5px;font-weight:700;text-decoration:none}
+.src-link small{display:block;font-size:11px;font-weight:500;opacity:.88;word-break:break-all;line-height:1.4}
+.src-link .arr{flex:none;font-size:14px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:80;background:#1C2420;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease-out,transform .2s ease-out;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* wide */
+@media (min-width:720px){
+  .app{max-width:900px;padding-left:20px;padding-right:20px}
+  .tabbar-in{max-width:900px}
+  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-col{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .ckgrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px}
+  .ckgrid .ck-cat{margin-bottom:0}
+  .ck-sum,.ck-add,.nobuy{margin-bottom:12px}
+  .row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ev-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .profile-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .profile-form .field.full,.profile-form .pf-actions{grid-column:1 / -1}
+}
+/* standalone app: external link buttons, footer, notice */
+.link-stack{display:grid;gap:8px;margin-top:12px}
+.link-stack .ask-btn{margin-top:0}
+.ask-btn.alt{background:var(--fill);color:var(--key);border:1px solid var(--key-soft)}
+.ck-head .pic.emoji{display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;background:var(--key-soft);border-radius:12px}
+.ev-add{display:grid;gap:8px;margin-top:12px}
+.ev-add .row2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.notice-box{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--amber-soft);color:var(--amber);font-size:12.5px;line-height:1.6;font-weight:600}
+.app-footer{margin:26px 2px 8px;padding:16px 14px;border-radius:16px;background:var(--fill);font-size:12px;color:var(--quiet);line-height:1.65;text-align:center}
+.app-footer .disc{display:block;margin:0 0 6px;font-weight:700;color:var(--text);font-size:12.5px}
+.app-footer p{margin:6px 0 0}
+.app-footer a{color:var(--key);font-weight:700;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1 id="appTitle">육아 수첩</h1>
+      <p class="sub">임신 준비부터 초등까지 원스톱 육아 가이드</p>
+    </div>
+    <button type="button" class="icon-btn" id="refreshBtn" aria-label="새로고침" title="새로고침">🔄</button>
+  </header>
+
+  <section class="card profile collapsed" id="profileCard" aria-label="내 정보">
+    <button type="button" class="profile-sum" id="profileToggle" aria-expanded="false" aria-controls="profileForm">
+      <span class="ps-left">
+        <span class="ps-badge" id="psBadge">시작 전</span>
+        <span class="ps-main" id="psMain">출산 예정일을 넣거나 원하는 시작 시기를 골라 보세요</span>
+        <span class="ps-sub" id="psSub"></span>
+      </span>
+      <span class="ps-edit" id="psEdit">정보 입력 ▾</span>
+    </button>
+    <div class="profile-form" id="profileForm">
+      <div class="field full">
+        <label class="flabel" for="fBirth">출생일 / 출산 예정일</label>
+        <input type="date" id="fBirth" min="2000-01-01" max="2040-12-31">
+        <p class="hint">2027-01-01 이후 출생 → 아이맞이지원금·아동기본수당 (개편 예정·예산확정) / 이전 출생 → 첫만남이용권·부모급여·아동수당 (확정)</p>
+      </div>
+      <div class="field full">
+        <label class="flabel" for="fChildName">아이 이름 / 태명 (선택)</label>
+        <input type="text" id="fChildName" maxlength="20" placeholder="예: 태명 또는 이름 (선택)" autocomplete="off">
+        <p class="hint">넣으면 위 제목이 ‘OO의 육아 수첩’으로 바뀌고 요약·나들이에도 같이 보여요. 비워 두면 ‘육아 수첩’ 그대로예요.</p>
+      </div>
+      <div class="field">
+        <span class="flabel" id="lbOrder">아이 순서</span>
+        <div class="seg" role="group" aria-labelledby="lbOrder">
+          <button type="button" class="seg-btn" data-seg="order" data-val="1">첫째</button>
+          <button type="button" class="seg-btn" data-seg="order" data-val="2">둘째</button>
+          <button type="button" class="seg-btn" data-seg="order" data-val="3">셋째 이상</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel" id="lbSido">거주 시·도</span>
+        <div class="sel-wrap"><select id="fSido" aria-labelledby="lbSido"></select></div>
+      </div>
+      <div class="field full">
+        <span class="flabel" id="lbFetus">태아 수 (다태아)</span>
+        <div class="seg" role="group" aria-labelledby="lbFetus">
+          <button type="button" class="seg-btn" data-seg="fetus" data-val="1"><span>단태아</span><small>(1명)</small></button>
+          <button type="button" class="seg-btn" data-seg="fetus" data-val="2"><span>쌍둥이</span><small>(2명)</small></button>
+          <button type="button" class="seg-btn" data-seg="fetus" data-val="3"><span>세쌍둥이+</span><small>(3명)</small></button>
+        </div>
+        <p class="hint">쌍둥이 이상이면 진료비 바우처 추가지급·지원금 순차 합산·준비물 배지가 자동 반영돼요.</p>
+      </div>
+      <div class="field">
+        <label class="flabel" for="fDistrict">시·군·구 (선택)</label>
+        <input type="text" id="fDistrict" maxlength="20" placeholder="예: ○○구 · ○○군" autocomplete="off">
+        <p class="hint">동네 지원금을 찾을 때만 쓰여요.</p>
+      </div>
+      <div class="field full">
+        <span class="flabel" id="lbArea">지역 구분</span>
+        <div class="seg" role="group" aria-labelledby="lbArea">
+          <button type="button" class="seg-btn" data-seg="area" data-val="basic">기본지역</button>
+          <button type="button" class="seg-btn" data-seg="area" data-val="prefer">우대지역</button>
+        </div>
+        <button type="button" class="tip-btn" id="areaTipBtn" aria-expanded="false" aria-controls="areaTip">ⓘ 우대지역이란?</button>
+        <p class="tipbox" id="areaTip" hidden>2027 개편 기준으로 우대지역은 아이맞이지원금 +500만 원(태아 1명당), 아동기본수당 월 +10만 원(1명당)을 더 받아요. 우대지역 세부 명단은 아직 시행령 발표 전이라, 신청 시점에 꼭 확인해 주세요.</p>
+      </div>
+      <div class="field full">
+        <span class="flabel" id="lbCare">보육 형태</span>
+        <div class="seg" role="group" aria-labelledby="lbCare">
+          <button type="button" class="seg-btn" data-seg="care" data-val="home">가정양육 (0~1세)</button>
+          <button type="button" class="seg-btn" data-seg="care" data-val="center">어린이집 등 이용</button>
+        </div>
+      </div>
+      <div class="field full">
+        <label class="flabel" for="fWork">근로 형태</label>
+        <div class="sel-wrap"><select id="fWork">
+          <option value="employee">직장인 (고용보험 가입)</option>
+          <option value="self">자영업·프리랜서 (미가입)</option>
+          <option value="none">전업·기타</option>
+        </select></div>
+      </div>
+      <div class="field full">
+        <label class="flabel" for="fStart">현재 단계 (시작 시기)</label>
+        <div class="sel-wrap"><select id="fStart">
+          <option value="auto">날짜로 자동 계산</option>
+          <option value="prep">임신 준비</option>
+          <option value="preg">임신 중</option>
+          <option value="newborn">출산 직후 (0~60일)</option>
+          <option value="infant">영아 (2~12개월)</option>
+          <option value="toddler">유아 (만 1~6세)</option>
+          <option value="school">초등 (만 7~12세)</option>
+        </select></div>
+        <p class="hint">날짜가 없어도 원하는 시기부터 바로 시작할 수 있어요. 날짜를 넣으면 그 시기를 자동으로 골라 ‘지금’ 표시를 붙여요.</p>
+      </div>
+      <div class="pf-actions">
+        <button type="button" class="btn-key" id="profileDone">입력 완료 · 접어 두기</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="tab-panel" id="panel-benefits" role="tabpanel" aria-labelledby="tabBenefits"></section>
+    <section class="tab-panel" id="panel-timeline" role="tabpanel" aria-labelledby="tabTimeline" hidden></section>
+    <section class="tab-panel" id="panel-checklist" role="tabpanel" aria-labelledby="tabChecklist" hidden></section>
+    <section class="tab-panel" id="panel-outing" role="tabpanel" aria-labelledby="tabOuting" hidden></section>
+
+    <section class="tab-panel" id="panel-tips" role="tabpanel" aria-labelledby="tabTips" hidden>
+      <div class="notice-box" role="note">ℹ️ 본 앱은 정부·지자체 공식 앱이 아니며, 공개된 공식 출처를 정리한 비공식 참고 가이드입니다. 지원금·일정은 제도 변경이나 기관 사정으로 달라질 수 있으니 신청·방문 전 공식 사이트에서 꼭 확인해 주세요.</div>
+      <div class="sec-h"><h2>자주 묻는 질문</h2></div>
+
+      <details class="faq">
+        <summary>2027년 1~6월에 태어나면 지원금은 어떻게 되나요?</summary>
+        <div class="faq-body">
+          <p>2027년 1월 1일 출생아부터 개편 체계가 소급 적용돼요. 1~6월 출생아는 먼저 기존 아동수당·부모급여·첫만남이용권을 받고, 7월 이후 아동기본수당·아이맞이지원금을 지급할 때 이미 받은 금액을 빼고 차액을 일괄 정산해요.</p>
+          <p>1~6월 출생아의 가정보육 가산금 소급 여부는 아직 발표되지 않았어요.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>아이맞이지원금은 언제, 어떻게 받나요?</summary>
+        <div class="faq-body">
+          <p>기본지역 첫째 1,000만 / 둘째 1,200만 / 셋째 이상 1,500만 원, 우대지역은 태아 1명당 500만 원을 더해요. 분기별로 나눠 4회 지급할 예정이에요.</p>
+          <p>회차별 금액·신청 방법·첫 지급일은 아직 시행령 발표 전이라, 앱의 금액은 ‘예상(시행령 확인 필요)’으로 표시돼요.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>우대지역은 어디인가요?</summary>
+        <div class="faq-body">
+          <p>2027년 개편의 우대지역은 지방자치분권 및 균형성장에 관한 특별법 시행령의 지방우대지수 기준으로 정해질 예정이에요. 세부 명단은 아직 발표되지 않았어요.</p>
+          <p>우대지역이면 아이맞이지원금 +500만 원, 아동기본수당 월 +10만 원이 더해져요(예상). 신청 시점에 내 동네 공고를 꼭 확인해 주세요.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>가정양육과 어린이집, 지원금이 어떻게 다른가요?</summary>
+        <div class="faq-body">
+          <p>2027 개편 체계에서는 어린이집 등을 이용하지 않고 가정에서 보육하는 0~1세에게 월 30만 원 가정보육 가산금이 추가돼요. 어린이집을 이용하면 가산금 대신 보육료 지원을 받아요.</p>
+          <p>2026년 이전 출생아는 부모급여를 어린이집 이용 시 보육료 차액으로 지급해요.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>쌍둥이(다태아)는 지원금이 어떻게 계산되나요?</summary>
+        <div class="faq-body">
+          <ul>
+            <li>임신·출산 진료비(국민행복카드): 다태아는 기본 140만 원 + 추가지급(태아당 100만 원 기준) → 쌍둥이 200만 원, 세쌍둥이 300만 원. 추가지급분은 공단 지사에 별도 신청해요.</li>
+            <li>아이맞이지원금·첫만남이용권: 아이 순서부터 태아 수만큼 순차 합산해요. 첫 출산 쌍둥이는 아이맞이지원금 기본지역 2,200만 원(1,000만+1,200만), 우대지역 3,200만 원 / 첫만남이용권 500만 원(200만+300만).</li>
+            <li>아동기본수당·가정보육 가산금·부모급여·아동수당: 태아 수만큼 곱해요(×2, ×3).</li>
+          </ul>
+          <p>다태아 세부 산정 기준은 신청 시점 복지로·지자체 공고 확인이 필요하고, 2027 개편의 다태아 세부 지침은 시행령 발표 전 예상치예요.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>출산전후휴가와 배우자 출산휴가는 며칠인가요?</summary>
+        <div class="faq-body">
+          <p>출산전후휴가는 단태아 90일, 미숙아 100일, 다태아 120일이에요. 급여 상한은 단태아 월 220만 원(총 660만 원), 다태아 총 880만 원이고, 출산 후 최소 60일(다태아)은 휴가에 배정돼야 해요.</p>
+          <p>배우자 출산휴가는 유급 20일이며, 20일분 급여 상한은 1,684,210원이에요. 출산 후 120일 이내에 나눠 쓸 수 있어요.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>출생신고와 행복출산 원스톱은 어떻게 하나요?</summary>
+        <div class="faq-body">
+          <p>출생일로부터 14일 이내에 부모가 주민센터(또는 정부24)에 출생신고를 해요. 행복출산 원스톱 서비스로 출생신고와 함께 첫만남이용권·부모급여·아동수당(2027년 출생아는 아이맞이지원금·아동기본수당)을 한 번에 신청할 수 있어요.</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>지자체 지원금은 왜 금액이 안 나와 있나요?</summary>
+        <div class="faq-body">
+          <p>지역 지원금은 시·군·구마다 대상·금액·신청 기한이 달라서 정확한 금액을 단정하지 않아요. 지원금 탭의 ‘내 동네 지원금’ 카드에서 복지로·네이버로 검색하거나, 직접 추가해서 나만의 목록으로 관리해 보세요.</p>
+        </div>
+      </details>
+
+      <div class="sec-h"><h2>가정보육 vs 어린이집 — 지원금 차이</h2></div>
+      <div class="cmp" role="table" aria-label="가정보육과 어린이집 지원금 차이">
+        <div class="cmp-row head"><span>구분</span><span>가정양육</span><span>어린이집 등 이용</span></div>
+        <div class="cmp-row group">2027년 1월 1일 이후 출생 · 개편 예정·예산확정</div>
+        <div class="cmp-row"><b>아동기본수당</b><span>기본지역 월 20만 / 우대지역 월 30만</span><span>동일하게 지급</span></div>
+        <div class="cmp-row"><b>가정보육 가산금</b><span>0~1세 월 +30만 원</span><span>해당 없음 (보육료 지원)</span></div>
+        <div class="cmp-row"><b>아이맞이지원금</b><span>출생 순위·지역 기준</span><span>동일하게 지급</span></div>
+        <div class="cmp-row group">2026년 이전 출생 · 확정</div>
+        <div class="cmp-row"><b>부모급여</b><span>0세 월 100만 · 1세 월 50만</span><span>보육료 차액으로 지급</span></div>
+        <div class="cmp-row"><b>아동수당</b><span>월 10만 원</span><span>동일하게 지급</span></div>
+        <div class="cmp-row"><b>첫만남이용권</b><span>첫째 200만 · 둘째+ 300만</span><span>동일하게 지급</span></div>
+      </div>
+      <p class="sec-note">금액은 아동 1명 기준 · 쌍둥이는 아동 수만큼 ×2, 세쌍둥이는 ×3.</p>
+
+      <div class="sec-h"><h2>2027 개편 체계 vs 기존 체계</h2></div>
+      <div class="cmp" role="table" aria-label="2027 개편 체계와 기존 체계 비교">
+        <div class="cmp-row head"><span>항목</span><span>2027-01-01 이후 출생</span><span>2026년 이전 출생</span></div>
+        <div class="cmp-row"><b>출생 축하금</b><span>아이맞이지원금 1,000 / 1,200 / 1,500만 (+우대 500만)</span><span>첫만남이용권 첫째 200만 · 둘째+ 300만</span></div>
+        <div class="cmp-row"><b>매월 지원</b><span>아동기본수당 13세 미만 월 20만 / 우대 30만</span><span>부모급여(0세 100만·1세 50만) + 아동수당 월 10만</span></div>
+        <div class="cmp-row"><b>가정양육</b><span>가정보육 가산금 0~1세 월 +30만</span><span>부모급여에 포함 (어린이집 이용 시 보육료 차액)</span></div>
+        <div class="cmp-row"><b>지급 기간</b><span>13세 생일 전달까지</span><span>아동수당 만 0~7세(95개월) · 개정법에 따라 2027년 만 10세 미만, 2030년 만 13세 미만까지 단계 확대 예정</span></div>
+      </div>
+
+      <div class="sec-h"><h2>행복출산 원스톱 체크리스트</h2></div>
+      <p class="sec-note">주민센터 방문 한 번으로 출생신고와 아래 신청을 함께 할 수 있어요. (정부24 온라인도 가능)</p>
+      <div class="chk-card">
+        <label class="chk"><input type="checkbox" data-chk="os_1"><span class="cbox"></span><span class="ctext">출생신고 (출생일부터 14일 이내 · 부모 신분증)</span></label>
+        <label class="chk"><input type="checkbox" data-chk="os_2"><span class="cbox"></span><span class="ctext">첫만남이용권 또는 아이맞이지원금 신청</span></label>
+        <label class="chk"><input type="checkbox" data-chk="os_3"><span class="cbox"></span><span class="ctext">부모급여 또는 아동기본수당 신청</span></label>
+        <label class="chk"><input type="checkbox" data-chk="os_4"><span class="cbox"></span><span class="ctext">아동수당 신청 (2026년 이전 출생)</span></label>
+        <label class="chk"><input type="checkbox" data-chk="os_5"><span class="cbox"></span><span class="ctext">산모·신생아 건강관리(산후도우미) 신청</span></label>
+        <label class="chk"><input type="checkbox" data-chk="os_6"><span class="cbox"></span><span class="ctext">국민행복카드(진료비 바우처) 잔액·사용처 확인</span></label>
+        <label class="chk"><input type="checkbox" data-chk="os_7"><span class="cbox"></span><span class="ctext">영유아 건강검진·예방접종 일정 확인</span></label>
+        <label class="chk"><input type="checkbox" data-chk="os_8"><span class="cbox"></span><span class="ctext">출산가구 전기료 경감·지자체 지원금 신청</span></label>
+      </div>
+
+      <div class="sec-h"><h2>영유아 건강검진 1~8차 시기표</h2></div>
+      <div class="tbl" role="table" aria-label="영유아 건강검진 1~8차 시기표">
+        <div class="tbl-row head"><span>차수</span><span>시기</span></div>
+        <div class="tbl-row"><b>1차</b><span>생후 14~35일</span></div>
+        <div class="tbl-row"><b>2차</b><span>생후 4~6개월</span></div>
+        <div class="tbl-row"><b>3차</b><span>생후 9~12개월</span></div>
+        <div class="tbl-row"><b>4차</b><span>생후 18~24개월</span></div>
+        <div class="tbl-row"><b>5차</b><span>생후 30~36개월</span></div>
+        <div class="tbl-row"><b>6차</b><span>만 4세 (36~47개월)</span></div>
+        <div class="tbl-row"><b>7차</b><span>만 5세 (48~59개월)</span></div>
+        <div class="tbl-row"><b>8차</b><span>만 6세 (60~71개월)</span></div>
+      </div>
+      <p class="sec-note">문진·신체계측·발달평가·구강검진 등을 해요. 검진기관과 일정은 국민건강보험공단 안내에서 확인해 주세요.</p>
+
+      <div class="sec-h"><h2>2027 개편 — 확정된 것 vs 아직 발표 전</h2></div>
+      <div class="two-col">
+        <div class="card">
+          <h3>확정</h3>
+          <ul>
+            <li>2026-12-02 국회 본회의 의결 (2027년 예산 확정)</li>
+            <li>2027-01-01 출생아부터 소급 적용, 2027-07-01 시행 예정</li>
+            <li>아동기본수당: 기본지역 월 20만 / 우대지역 월 30만 (13세 미만)</li>
+            <li>아이맞이지원금: 첫째 1,000만 / 둘째 1,200만 / 셋째 이상 1,500만 (+우대 500만)</li>
+            <li>가정보육 가산금: 0~1세 가정양육 월 30만 원</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>아직 발표 전 (시행령 전)</h3>
+          <ul>
+            <li>우대지역 세부 명단</li>
+            <li>회차별 지급 금액</li>
+            <li>신청 방법·첫 지급일</li>
+            <li>2027년 1~6월 출생아 가정보육 가산금 소급 여부</li>
+            <li>다태아 세부 지침</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-h"><h2>공식 사이트 바로가기</h2></div>
+      <div class="site-grid">
+        <a class="site" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener"><b>복지로</b><span>복지 서비스 신청·조회</span><span class="go">bokjiro.go.kr ↗</span></a>
+        <a class="site" href="https://www.gov.kr" target="_blank" rel="noopener"><b>정부24</b><span>맘편한 임신·행복출산·출생신고</span><span class="go">gov.kr ↗</span></a>
+        <a class="site" href="https://www.work24.go.kr" target="_blank" rel="noopener"><b>고용24</b><span>출산전후휴가·육아휴직·출산급여</span><span class="go">work24.go.kr ↗</span></a>
+        <a class="site" href="https://www.childcare.go.kr" target="_blank" rel="noopener"><b>아이사랑</b><span>보육·유아교육 정보</span><span class="go">childcare.go.kr ↗</span></a>
+        <a class="site" href="https://www.nhis.or.kr/nhis/policy/wbhada13900m01.do" target="_blank" rel="noopener"><b>국민건강보험공단</b><span>임신·출산 진료비 지원제도</span><span class="go">nhis.or.kr ↗</span></a>
+      </div>
+
+      <div class="baseline">
+        <h3>기준일 2026-12 · 확정/미발표 구분</h3>
+        <p>확정: 현행 제도(진료비 바우처·첫만남이용권·부모급여·아동수당·출산휴가 등) / 개편 예정·예산확정: 아이맞이지원금·아동기본수당·가정보육 가산금 (2026-12-02 의결, 세부 시행령 발표 전) / 지역별 상이: 시·군·구 지원금</p>
+        <p>문의 · 보건복지상담센터 129 · 고용노동부 1350 · 국민건강보험공단 · 정부24</p>
+        <div class="link-stack">
+          <a class="ask-btn" href="https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027" target="_blank" rel="noopener">📰 보건복지부 공식 보도자료 보기</a>
+          <a class="ask-btn alt" href="https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52005M.do" target="_blank" rel="noopener">🏛️ 복지로 복지서비스 찾기</a>
+          <a class="ask-btn alt" href="https://plus.gov.kr/portal/benefitV2/" target="_blank" rel="noopener">✅ 정부24 혜택 찾기</a>
+        </div>
+        <p class="ask-note">새 창으로 공식 사이트가 열려요 — 지원금 기준은 제도 개편에 따라 달라질 수 있으니, 신청 전에 공식 발표를 한 번 더 확인해 주세요.</p>
+      </div>
+
+      <p class="footnote">※ 2026-12-03 보건복지부 확정 예산 및 공개 기준을 바탕으로 작성한 참고 안내입니다. 실제 지급 대상·시·군·구별 지역 지원금은 신청 시점의 복지로·지자체 공고를 꼭 확인해 주세요.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer" aria-label="앱 정보">
+    <span class="disc">본 앱은 정부·지자체 공식 앱이 아니며, 공개된 공식 출처를 정리한 비공식 참고 가이드입니다.</span>
+    <span>모든 입력 정보는 기기 내부 localStorage에만 저장되며 외부 서버로 전송되지 않습니다.</span>
+    <p><a href="privacy.html">개인정보처리방침</a></p>
+    <p>기준일 2026-12 · 육아 수첩</p>
+  </footer>
+</div>
+
+<nav class="tabbar" role="tablist" aria-label="육아 수첩 탭">
+  <div class="tabbar-in">
+    <button type="button" class="tab" id="tabBenefits" role="tab" aria-selected="true" aria-controls="panel-benefits"><span class="ti" aria-hidden="true">💰</span><span>지원금</span></button>
+    <button type="button" class="tab" id="tabTimeline" role="tab" aria-selected="false" aria-controls="panel-timeline"><span class="ti" aria-hidden="true">🗓️</span><span>시기별 할 일</span></button>
+    <button type="button" class="tab" id="tabChecklist" role="tab" aria-selected="false" aria-controls="panel-checklist"><span class="ti" aria-hidden="true">🎒</span><span>준비물</span></button>
+    <button type="button" class="tab" id="tabOuting" role="tab" aria-selected="false" aria-controls="panel-outing"><span class="ti" aria-hidden="true">🎡</span><span>나들이·행사</span></button>
+    <button type="button" class="tab" id="tabTips" role="tab" aria-selected="false" aria-controls="panel-tips"><span class="ti" aria-hidden="true">💡</span><span>꿀팁·FAQ</span></button>
+  </div>
+</nav>
+
+<div class="modal" id="detailModal" hidden>
+  <div class="modal-back" data-close-modal></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button type="button" class="sheet-x" data-close-modal aria-label="닫기">✕</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ---------- 기준 데이터 (일반 공개 정보만) ---------- */
+const SIDO_LIST = ['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+
+const REGION_TYPES = {
+  서울: ['시·자치구별 출산장려금·출산축하 용품','산후조리경비·임산부 지원 사업 (구별 공고)','아이돌봄·육아용품 지원'],
+  부산: ['구·군별 출산장려금','산후조리비·임산부 건강 지원','육아·아이돌봄 지원 사업'],
+  대구: ['구·군별 출산장려금','산후조리경비·육아용품 지원','임산부·영유아 지원 사업'],
+  인천: ['군·구별 출산지원금','산모·신생아 건강관리 지원','임산부·육아 지원 사업'],
+  광주: ['자치구별 출산장려금','산후조리비·육아용품 지원','임산부·영유아 지원 사업'],
+  대전: ['자치구별 출산장려금','다자녀·출산 가정 지원','산후조리·아이돌봄 지원'],
+  울산: ['구·군별 출산장려금','다자녀·출산 가정 지원','산후조리·위생용품 지원'],
+  세종: ['세종형 출산장려금·출산축하 지원','산후조리비·육아용품 지원','아이돌봄·육아 지원 사업'],
+  경기: ['시·군별 출산지원금','산후조리비·임산부 지원 사업','육아용품·아이돌봄 지원'],
+  강원: ['시·군별 출산장려금','인구감소지역 출산·정착 지원','산후조리·육아용품 지원'],
+  충북: ['시·군별 출산장려금','산후조리비·육아용품 지원','임산부·영유아 지원 사업'],
+  충남: ['시·군별 출산장려금','산후조리비·육아용품 지원','다자녀·출산 가정 지원'],
+  전북: ['시·군별 출산장려금','인구감소지역 출산·정착 지원','산후조리·아이돌봄 지원'],
+  전남: ['시·군별 출산장려금','인구감소지역 출산·정착 지원','산후조리비·육아용품 지원'],
+  경북: ['시·군별 출산장려금','인구감소지역 출산·정착 지원','산후조리·육아용품 지원'],
+  경남: ['시·군별 출산장려금','산후조리비·산모 건강 지원','육아용품·아이돌봄 지원'],
+  제주: ['제주시·서귀포시 출산장려금','산후조리비·육아용품 지원','임산부·영유아 지원 사업']
+};
+
+const SEC_TITLES = { admin:'행정·지원금', health:'건강·검진·예방접종', care:'발달·돌봄', tip:'소소한 생활 꿀팁' };
+const SEC_ORDER = ['admin','health','care','tip'];
+
+/* 시기별 할 일 — [id, 텍스트] / twins: [id, 섹션, 텍스트] */
+const STAGES = [
+  {
+    id:'preg_early', name:'임신 준비·초기', range:'4~12주', short:'임신 준비',
+    sections: {
+      admin: [
+        ['pe_a1','보건소 임산부 등록 — 엽산제·철분제 지원, 표준모자보건수첩 받기'],
+        ['pe_a2','정부24 ‘맘편한 임신’에서 엽산·철분제·진료비·KTX/SRT 할인 통합 신청'],
+        ['pe_a3','임신·출산 진료비 바우처(국민행복카드) 100만 원 신청 (다태아 200만·세쌍둥이 300만)'],
+        ['pe_a4','임신부 인플루엔자 무료 백신 — 임신 주수 상관없이 보건소·지정 의료기관'],
+        ['pe_a5','임신 확인서 발급 → 회사·지자체 지원(임산부 배지·교통 지원 등) 확인']
+      ],
+      health: [
+        ['pe_h1','첫 산부인과 진료 (6~8주) — 초음파로 아기집·심장소리 확인'],
+        ['pe_h2','초기 산전 검사 — 혈액형·빈혈·간염·매독·HIV·풍진 면역·갑상선 등'],
+        ['pe_h3','엽산 복용 — 임신 전~초기 하루 400~800㎍, 음식+영양제 합계 확인'],
+        ['pe_h4','복용 중인 약·영양제는 산부인과·약사와 먼저 확인'],
+        ['pe_h5','1차 기형아 검사 준비 (11~14주) — 목덜미 투명대·혈액 검사'],
+        ['pe_h6','NIPT 등 산전 검사는 산부인과와 상담 — 시기(10주 이후)·비용 확인']
+      ],
+      care: [
+        ['pe_c1','출산 예정일·임신 주수 계산하고 정기검진 일정 잡기'],
+        ['pe_c2','금주·금연 — 카페인은 하루 200mg 이하로'],
+        ['pe_c3','임산부 배려증명서·교통 지원 제도 확인'],
+        ['pe_c4','입덧이 심하면 소량씩 자주 먹고 수분을 꼭 보충']
+      ],
+      tip: [
+        ['pe_t1','날것·덜 익힌 음식과 살균하지 않은 유제품은 피하기'],
+        ['pe_t2','비타민A 과다·영양제 중복 섭취 주의 — 임산부용 복합제 선택'],
+        ['pe_t3','감기약을 포함한 모든 약은 복용 전에 임신 사실을 의사·약사에게 알리기'],
+        ['pe_t4','반려동물 화장실은 다른 가족이 청소 — 불가피하면 장갑·마스크 후 손 씻기'],
+        ['pe_t5','초기에는 충분히 쉬고, 힘든 일·격한 운동은 피하기']
+      ]
+    },
+    twins: [
+      ['tw_pe_1','admin','다태아 임신은 고위험 임산부 관리 대상일 수 있어요 — 첫 진료 때 상담 받기'],
+      ['tw_pe_2','health','쌍둥이 임신은 진료 간격이 짧아질 수 있어요 — 정기검진 일정을 미리 확보']
+    ]
+  },
+  {
+    id:'preg_mid', name:'임신 중기', range:'13~27주', short:'임신 중기',
+    sections: {
+      admin: [
+        ['pm_a1','국민행복카드 잔액·사용처 확인 — 산전 검사·진료비에 사용'],
+        ['pm_a2','산모·신생아 건강관리(산후도우미) 미리 알아보기 — 출산예정일 40일 전부터 신청'],
+        ['pm_a3','출산휴가·육아휴직·배우자 출산휴가(20일) 회사 규정 확인'],
+        ['pm_a4','2027년 출산 예정이면 아이맞이지원금·아동기본수당 신청 시기 미리 메모'],
+        ['pm_a5','지자체 임산부·출산 지원금(임신축하선물·교통비 등) 공고 확인']
+      ],
+      health: [
+        ['pm_h1','2차 기형아 검사 (15~20주)'],
+        ['pm_h2','정밀초음파 (20~28주)'],
+        ['pm_h3','임신성 당뇨 검사 (24~28주)'],
+        ['pm_h4','빈혈 검사 후 철분제 복용 — 16주 이후 보건소 지원'],
+        ['pm_h5','태동이 느껴지면(16~20주) 하루 중 편한 시간에 세어 보기'],
+        ['pm_h6','NIPT(비침습적 산전검사) 알아보기 — 임신 10주 이후, 고위험 산모 중심·비급여(지자체 지원 확인)']
+      ],
+      care: [
+        ['pm_c1','출산가방 체크리스트 준비 시작'],
+        ['pm_c2','산후조리원·산후도우미 예약 (인기 지역은 일찍 마감)'],
+        ['pm_c3','어린이집 입소 대기 시기 확인 — 생후 6개월 전 입소 예정이면 임신 중 신청 가능'],
+        ['pm_c4','신생아 용품 대여·중고 활용 계획 세우기']
+      ],
+      tip: [
+        ['pm_t1','옆으로 누워 자기 — 허리·혈액순환에 도움'],
+        ['pm_t2','다리 쥐가 나면 발끝을 몸 쪽으로 당기고 종아리 마사지'],
+        ['pm_t3','한 시간마다 가볍게 걷기 — 오래 서 있거나 앉아 있지 않기'],
+        ['pm_t4','속옷·신발은 발이 붓는 만큼 여유 있게'],
+        ['pm_t5','음식은 충분히 익혀 먹고 생선회·살균하지 않은 유제품은 피하기']
+      ]
+    },
+    twins: [
+      ['tw_pm_1','admin','쌍둥이 유모차 폭(70~80cm 내외)과 현관·엘리베이터 폭을 미리 측정해 두세요'],
+      ['tw_pm_2','admin','산후도우미·아이돌봄서비스는 다태아 가정 우선 지원·본인부담 경감이 있을 수 있어요 — 미리 문의'],
+      ['tw_pm_3','health','다태아는 임신성 당뇨·빈혈 검사와 초음파를 더 자주 볼 수 있어요']
+    ]
+  },
+  {
+    id:'preg_late', name:'임신 후기', range:'28~40주', short:'임신 후기',
+    sections: {
+      admin: [
+        ['pl_a1','산모·신생아 건강관리(산후도우미) 신청 — 출산예정일 40일 전~출산일 30일 이내'],
+        ['pl_a2','출산 후 신청 목록 저장 — 출생신고·첫만남이용권/아이맞이지원금·부모급여/아동기본수당·아동수당'],
+        ['pl_a3','배우자 출산휴가 20일 사용 계획 확인 (출산 후 120일 내 분할)'],
+        ['pl_a4','신생아 특례 대출·출산가구 전기료 경감 등 공통 지원 미리 알아보기'],
+        ['pl_a5','국민행복카드·신분증·산모수첩을 출산가방에 넣기']
+      ],
+      health: [
+        ['pl_h1','임신 후기 예방접종(인플루엔자 등) 의사와 상담'],
+        ['pl_h2','백일해(Tdap) 백신 27~36주에 맞기 — 아기에게 항체 전달'],
+        ['pl_h3','28주 이후 매일 태동 체크 — 평소보다 적거나 없으면 바로 병원'],
+        ['pl_h4','진통·양수·출혈·심한 부종·두통 같은 이상 신호와 병원 연락처 숙지'],
+        ['pl_h5','주 1회 정기검진 — 태아 위치·체중·양수량 확인']
+      ],
+      care: [
+        ['pl_c1','출산가방 싸고 병원 가는 길·교통 확인'],
+        ['pl_c2','카시트 미리 장착 (신생아는 뒤보기·리클라이닝)'],
+        ['pl_c3','아기 침대·매트·수유 공간 준비'],
+        ['pl_c4','출산 후 첫 2주 가사·식사를 도와줄 사람 정하기']
+      ],
+      tip: [
+        ['pl_t1','실내 온도 24~26℃, 습도 50~60% 맞출 준비 (가습기 물은 매일 갈기)'],
+        ['pl_t2','분유·기저귀는 신생아용 소량만 미리 준비'],
+        ['pl_t3','미끄럼 방지 양말·슬리퍼로 넘어지지 않게'],
+        ['pl_t4','출산 직후에는 수유·수면·기저귀만 해도 충분 — 집안일은 나중에'],
+        ['pl_t5','38주가 넘으면 외출은 가깝게, 진통 간격이 규칙적이면 병원으로']
+      ]
+    },
+    twins: [
+      ['tw_pl_1','admin','다태아는 조산 위험이 높아요 — 산후도우미·아이돌봄을 미리 예약하고 병원 연락처를 가까이 두세요'],
+      ['tw_pl_2','care','출산가방·수유용품·젖병·카시트를 2세트 준비해 두세요'],
+      ['tw_pl_3','health','조기 진통·양수·출혈 신호가 있으면 주수와 상관없이 바로 병원에 연락하세요']
+    ]
+  },
+  {
+    id:'newborn', name:'출산 직후', range:'0~60일', short:'출산 직후',
+    sections: {
+      admin: [
+        ['nb_a1','출생신고 — 출생일로부터 14일 이내, 주민센터·정부24'],
+        ['nb_a2','행복출산 원스톱으로 출산 관련 신청 한 번에'],
+        ['nb_a3','첫만남이용권 신청 — 2026년 출생: 첫째 200만·둘째 이상 300만, 출생일부터 1년 이내'],
+        ['nb_a4','아이맞이지원금 신청 — 2027년 1월 1일 이후 출생: 첫째 1,000만~우대 +500만'],
+        ['nb_a5','부모급여(2026년 출생: 0세 월 100만) 또는 아동기본수당(2027년 출생: 월 20~30만) 신청'],
+        ['nb_a6','아동수당 신청 — 2026년 출생: 월 10만 원, 만 8세 미만'],
+        ['nb_a7','산모·신생아 건강관리(산후도우미) 이용 시작'],
+        ['nb_a8','출산가구 전기료 30% 경감 신청 (한국전력·주민센터)']
+      ],
+      health: [
+        ['nb_h1','영유아 건강검진 1차 (생후 14~35일)'],
+        ['nb_h2','BCG 접종(출생 직후) · B형간염 1차(출생 직후)'],
+        ['nb_h3','신생아 선천성 대사이상 검사·청각 선별검사 (출생 후 병원에서)'],
+        ['nb_h4','황달·체중 감소·수유량 확인, 소아청소년과 주치의 정하기'],
+        ['nb_h5','B형간염 2차 (생후 1개월)']
+      ],
+      care: [
+        ['nb_c1','수유 간격·양 기록 — 모유는 수요에 맞춰, 분유는 아기 신호에 맞춰'],
+        ['nb_c2','배꼽 소독·목욕 — 물 온도 38~40℃, 목욕 후 보습'],
+        ['nb_c3','아기 방 실내 온도 24~26℃, 습도 50~60%, 등 대고 재우기'],
+        ['nb_c4','터미타임 하루 몇 차례 1~2분씩 — 깨어 있을 때만'],
+        ['nb_c5','체온 38℃ 이상 발열은 바로 병원에']
+      ],
+      tip: [
+        ['nb_t1','출생신고를 하면 국민행복카드·지원금 신청을 같은 주에 다 할 수 있어요'],
+        ['nb_t2','기저귀 갈기 전 새 기저귀를 미리 펴 두면 더 빠르게'],
+        ['nb_t3','밤 수유용 작은 조명·물컵·손수건을 침대 옆에'],
+        ['nb_t4','아기 옷은 따로, 아기용 무향 세제로'],
+        ['nb_t5','산모도 쉬어야 해요 — 면회·집안일은 잠시 뒤로']
+      ]
+    },
+    twins: [
+      ['tw_nb_1','admin','쌍둥이는 산후도우미(신생아 건강관리) 지원 시간이 길거나 우선 지원될 수 있어요 — 출산 전에 신청·확인'],
+      ['tw_nb_2','care','수유 기록을 아기별로 따로 남기기 — 누가 얼마나 먹었는지'],
+      ['tw_nb_3','care','카시트 2개·아기 침대 2개(또는 병렬 침대) 준비']
+    ]
+  },
+  {
+    id:'m2_6', name:'생후 2~6개월', range:'2~6개월', short:'생후 2~6개월',
+    sections: {
+      admin: [
+        ['m2_a1','부모급여 0세 월 100만 원(2026년 출생, 0~11개월) 또는 아동기본수당+가정보육 가산금(2027년 출생)'],
+        ['m2_a2','아동수당 매월 10만 원 입금 확인 (2026년 출생, 만 8세 미만)'],
+        ['m2_a3','어린이집 입소 대기 신청·확인 (생후 6개월 전후 입소)'],
+        ['m2_a4','지자체 육아용품·분유 지원 등 공고 확인'],
+        ['m2_a5','육아휴직 급여·육아기 근로시간 단축 신청 (직장인)']
+      ],
+      health: [
+        ['m2_h1','DTaP 1·2·3차 (생후 2·4·6개월)'],
+        ['m2_h2','폐렴구균 1·2·3차 (2·4·6개월)'],
+        ['m2_h3','로타바이러스 1·2·3차 (2·4·6개월, 경구)'],
+        ['m2_h4','b형헤모필루스·소아마비(IPV) 1·2·3차 (2·4·6개월)'],
+        ['m2_h5','B형간염 3차 (6개월)'],
+        ['m2_h6','영유아 건강검진 2차 (생후 4~6개월)']
+      ],
+      care: [
+        ['m2_c1','뒤집기 연습 (3~5개월) — 바닥에서 놀게 하기'],
+        ['m2_c2','밤낮 구분 — 낮에는 밝게, 밤에는 어둡고 조용하게'],
+        ['m2_c3','갑자기 크게 놀라지 않게 안정된 환경 만들기'],
+        ['m2_c4','이유식 도구·룩 미리 알아보기 (6개월 시작 준비)']
+      ],
+      tip: [
+        ['m2_t1','기저귀 가방 3종 — 기저귀·물티슈·여벌옷은 늘 챙기기'],
+        ['m2_t2','목욕은 하루 한 번, 물 온도 38~40℃'],
+        ['m2_t3','카시트는 2세 전까지 뒤보기로'],
+        ['m2_t4','외출 후에는 아기와 어른 모두 손 씻기'],
+        ['m2_t5','아기 자리 주변에 작은 물건·줄·봉제 인형은 두지 않기']
+      ]
+    },
+    twins: [
+      ['tw_m2_1','care','두 아기의 수유·수면 리듬을 따로 기록해 보세요'],
+      ['tw_m2_2','health','병원 방문·예방접종 일정은 두 아기 한 번에 잡으면 편해요']
+    ]
+  },
+  {
+    id:'m7_12', name:'생후 7~12개월(돌)', range:'7~12개월', short:'생후 7~12개월',
+    sections: {
+      admin: [
+        ['m7_a1','부모급여 1세 월 50만 원(2026년 출생, 12~23개월) 또는 아동기본수당 계속(2027년 출생)'],
+        ['m7_a2','아동수당 계속 (2026년 출생, 만 8세 미만)'],
+        ['m7_a3','돌 이후 어린이집 이용 시 보육료 지원 확인'],
+        ['m7_a4','지자체 돌·육아 지원 공고 확인'],
+        ['m7_a5','아동수당·부모급여 지급 상태 확인']
+      ],
+      health: [
+        ['m7_h1','영유아 건강검진 3차 (생후 9~12개월)'],
+        ['m7_h2','MMR 1차·수두 1차 (생후 12~15개월)'],
+        ['m7_h3','A형간염 1차(12~23개월) · 폐렴구균 4차·Hib 4차(12~15개월)'],
+        ['m7_h4','DTaP 4차(15~18개월) · 일본뇌염 1차(12~23개월)'],
+        ['m7_h5','독감 예방접종 — 생후 6개월부터 매년']
+      ],
+      care: [
+        ['m7_c1','이유식 6~7개월 시작 — 한 가지씩 3~4일 간격으로'],
+        ['m7_c2','기기·잡고 서기·걸음마 연습 — 집 안 안전 점검'],
+        ['m7_c3','분리불안은 정상 — 짧게 인사하고 짧게 돌아오기'],
+        ['m7_c4','첫 단어·손가락 가리키기 등 발달 신호 지켜보기']
+      ],
+      tip: [
+        ['m7_t1','서랍 잠금·모서리 가드·문 손끼임 방지 설치'],
+        ['m7_t2','이유식은 숟가락으로, 물은 컵 연습 시작'],
+        ['m7_t3','목욕 후 3분 안에 보습제'],
+        ['m7_t4','돌 잔치보다 가족 사진 한 장 남기기'],
+        ['m7_t5','계단·침대 낙상 조심 — 안전 가드 꼭']
+      ]
+    },
+    twins: [
+      ['tw_m7_1','care','이유식은 아기별 알레르기 반응을 따로 확인해요'],
+      ['tw_m7_2','tip','안전 가드·서랍 잠금은 두 아기가 닿는 곳까지 하세요']
+    ]
+  },
+  {
+    id:'y1_3', name:'만 1~3세', range:'12~47개월', short:'만 1~3세',
+    sections: {
+      admin: [
+        ['y1_a1','부모급여 1세 월 50만 원 (2026년 출생, 12~23개월)'],
+        ['y1_a2','아동수당 만 8세 미만(95개월) 월 10만 원 계속'],
+        ['y1_a3','어린이집(만 0~2세)·유치원(만 3~5세) 누리과정 무상 보육·교육 확인'],
+        ['y1_a4','육아휴직·육아기 근로시간 단축 (직장인)'],
+        ['y1_a5','지자체 양육 지원금 · 아이돌봄서비스 (맞벌이·돌봄 필요 시)']
+      ],
+      health: [
+        ['y1_h1','영유아 건강검진 4차 (18~24개월)'],
+        ['y1_h2','영유아 건강검진 5차 (30~36개월)'],
+        ['y1_h3','DTaP 4차·IPV 4차(18개월) · A형간염 2차(24~35개월)'],
+        ['y1_h4','일본뇌염 3차, MMR 2차 일정 확인 (4~6세)'],
+        ['y1_h5','치과 검진·불소 도포, 하루 두 번 양치 습관']
+      ],
+      care: [
+        ['y1_c1','밥·옷·신발 스스로 해 보게 기다려 주기'],
+        ['y1_c2','하루 11~14시간 수면 (낮잠 포함) 규칙 만들기'],
+        ['y1_c3','스마트폰·TV는 2세 미만 보지 않기, 2세 이상은 하루 1시간 이내'],
+        ['y1_c4','훈육은 같은 기준으로 — 행동을 칭찬하고 결과는 차분하게 알려 주기']
+      ],
+      tip: [
+        ['y1_t1','손톱·머리 정리는 함께 정해진 시간에'],
+        ['y1_t2','식탁·식사 자리를 지키는 습관 만들기'],
+        ['y1_t3','문 손·서랍·창문 안전 잠금은 손이 닿는 곳까지'],
+        ['y1_t4','코감기는 생리식염수, 발열은 소아청소년과에'],
+        ['y1_t5','비상시 연락할 병원 번호를 냉장고에 붙이기']
+      ]
+    },
+    twins: [
+      ['tw_y1_1','care','두 아이가 함께 쓰는 물건은 이름을 표시해 두세요'],
+      ['tw_y1_2','care','쌍둥이는 발달 속도가 달라도 괜찮아요 — 각 아기 속도에 맞춰 주세요']
+    ]
+  },
+  {
+    id:'y4_6', name:'만 4~6세', range:'48~83개월', short:'만 4~6세',
+    sections: {
+      admin: [
+        ['y4_a1','유치원·어린이집 누리과정 (만 3~5세) 무상 교육·보육'],
+        ['y4_a2','입학 준비금·방과후·돌봄 프로그램 확인'],
+        ['y4_a3','만 6세 10~12월 취학통지서 확인 (초등 1학년 입학 3월)'],
+        ['y4_a4','아동수당 만 8세 미만 계속'],
+        ['y4_a5','지자체 학부모·돌봄 지원 공고 확인']
+      ],
+      health: [
+        ['y4_h1','영유아 건강검진 6차 (36~47개월)'],
+        ['y4_h2','영유아 건강검진 7차 (48~59개월)'],
+        ['y4_h3','영유아 건강검진 8차 (60~71개월)'],
+        ['y4_h4','DTaP 5차·IPV 4차·MMR 2차 (4~6세)'],
+        ['y4_h5','시력·청력·치아 검사 챙기기']
+      ],
+      care: [
+        ['y4_c1','유치원·어린이집 생활 규칙과 친구 관계 지켜보기'],
+        ['y4_c2','초등 입학 준비 — 화장실 가기·옷 정리·이름 쓰기'],
+        ['y4_c3','한글·숫자를 억지로 가르치기보다 책 읽기·이야기 나누기'],
+        ['y4_c4','스스로 고르는 습관 — 간식·옷·놀이 고르기']
+      ],
+      tip: [
+        ['y4_t1','준비물·물통·점심 이름 꼭 쓰기'],
+        ['y4_t2','안전벨트·차량 문·공원 규칙 함께 정하기'],
+        ['y4_t3','키 성장을 위해 잠은 9~11시간'],
+        ['y4_t4','‘왜?’ 질문이 많아지면 함께 찾아보기'],
+        ['y4_t5','유치원 방학·돌봄 일정을 미리 달력에 표시']
+      ]
+    }
+  },
+  {
+    id:'elementary', name:'초등(만 7~12세)', range:'7~12세', short:'초등',
+    sections: {
+      admin: [
+        ['el_a1','초등학교 입학 (3월) — 취학통지서·예방접종 완료 확인'],
+        ['el_a2','아동수당 만 8세 생일 전달까지 (95개월) 챙기기'],
+        ['el_a3','방과후학교·돌봄교실·지역아동센터 신청'],
+        ['el_a4','교육급여·교육비 지원 (소득 기준) 확인'],
+        ['el_a5','지자체 청소년·학부모 지원 공고 확인']
+      ],
+      health: [
+        ['el_h1','Tdap 1차 (11~12세)'],
+        ['el_h2','HPV 백신 — 12세 여아 국가 지원'],
+        ['el_h3','일본뇌염 5차 (만 12세)'],
+        ['el_h4','학교 건강검진 — 시력·체중·척추 확인'],
+        ['el_h5','인플루엔자 매년 (생후 6개월~14세 무료)']
+      ],
+      care: [
+        ['el_c1','하루 9~12시간 수면'],
+        ['el_c2','스마트폰·게임 사용 시간·장소 규칙 정하기'],
+        ['el_c3','용돈·저축 교육 시작'],
+        ['el_c4','사춘기 변화 (신체·감정) 미리 이야기하기']
+      ],
+      tip: [
+        ['el_t1','1학년은 여분 필통·물통·손수건 챙기기'],
+        ['el_t2','알림장·과제는 아이가 먼저, 부모는 확인만'],
+        ['el_t3','하루 1시간 이상 몸을 움직이는 활동'],
+        ['el_t4','등하굣길 안전·낯선 사람 규칙 다시 이야기'],
+        ['el_t5','아침 식사·물 마시기 — 성장과 집중에']
+      ]
+    }
+  }
+];
+
+/* 준비물 — 카테고리 */
+const CHECK_CATS = [
+  { id:'bagmom', pic:'suitcase', name:'출산가방 · 산모용', items:[
+    ['ck_bagmom_1','산모수첩·신분증·국민행복카드'],
+    ['ck_bagmom_2','편한 수유복·가운 2~3벌'],
+    ['ck_bagmom_3','산모용 패드·일회용 팬티'],
+    ['ck_bagmom_4','수유브라·유축기(필요 시)'],
+    ['ck_bagmom_5','세면도구·보습제·립밤'],
+    ['ck_bagmom_6','긴 양말·미끄럼 방지 슬리퍼'],
+    ['ck_bagmom_7','물·간식·빨대컵'],
+    ['ck_bagmom_8','휴대폰 충전기·보조배터리']
+  ], twins:[] },
+  { id:'bagbaby', pic:'baby-bottle', name:'출산가방 · 아기용', items:[
+    ['ck_bagbaby_1','배냇저고리·내복 3~4벌', true],
+    ['ck_bagbaby_2','속싸개·겉싸개 2~3장', true],
+    ['ck_bagbaby_3','신생아 모자·양말·손싸개', true],
+    ['ck_bagbaby_4','기저귀(신생아용)·물티슈', true],
+    ['ck_bagbaby_5','분유·젖병 1~2개 (혼합 대비)', true],
+    ['ck_bagbaby_6','아기용 체온계'],
+    ['ck_bagbaby_7','손수건·가제', true]
+  ], twins:[
+    ['ck_tw_bagbaby_1','배냇저고리·속싸개·기저귀 2세트 넉넉히']
+  ] },
+  { id:'feed', pic:'kids-table', name:'수유·이유식', items:[
+    ['ck_feed_1','수유쿠션'],
+    ['ck_feed_2','젖병·젖꼭지', true],
+    ['ck_feed_3','젖병 세척솔·세정제'],
+    ['ck_feed_4','분유 (한 통만 먼저 — 아기에게 맞는지 확인)', true],
+    ['ck_feed_5','유축기 (필요 시 보건소 대여)'],
+    ['ck_feed_6','이유식 냄비·믹서·소분 용기 (6개월 준비)'],
+    ['ck_feed_7','이유식 숟가락·턱받이'],
+    ['ck_feed_8','하이체어 (6개월 이후)']
+  ], twins:[
+    ['ck_tw_feed_1','젖병·젖꼭지 2세트 (2명분) 미리 준비'],
+    ['ck_tw_feed_2','트윈 수유쿠션 또는 수유쿠션 2개']
+  ] },
+  { id:'hyg', pic:'bathtub', name:'기저귀·목욕·위생', items:[
+    ['ck_hyg_1','기저귀 신생아용 → S', true],
+    ['ck_hyg_2','물티슈', true],
+    ['ck_hyg_3','기저귀 전용 휴지통'],
+    ['ck_hyg_4','엉덩이 보호 크림'],
+    ['ck_hyg_5','아기 목욕통·목욕망'],
+    ['ck_hyg_6','무향 세정제·로션'],
+    ['ck_hyg_7','손톱가위·아기용 체온계'],
+    ['ck_hyg_8','면봉·배꼽 소독약']
+  ], twins:[
+    ['ck_tw_hyg_1','물티슈·기저귀 2명분 여유 있게']
+  ] },
+  { id:'sleep', pic:'bed', name:'수면·안전', items:[
+    ['ck_sleep_1','아기 침대·딱딱한 매트'],
+    ['ck_sleep_2','속싸개(수면용)'],
+    ['ck_sleep_3','백색소음기 (선택)'],
+    ['ck_sleep_4','카시트 (신생아용·뒤보기)'],
+    ['ck_sleep_5','서랍·문 안전 잠금 (6개월 이후)'],
+    ['ck_sleep_6','실내 온·습도계']
+  ], twins:[
+    ['ck_tw_sleep_1','카시트 2개 (신생아용·뒤보기)'],
+    ['ck_tw_sleep_2','아기 침대 2개 또는 병렬 침대']
+  ] },
+  { id:'out', pic:'stroller', name:'외출·이동', items:[
+    ['ck_out_1','유모차'],
+    ['ck_out_2','아기띠'],
+    ['ck_out_3','기저귀 가방 — 기저귀·물티슈·여벌옷 3종'],
+    ['ck_out_4','손수건·담요'],
+    ['ck_out_5','아기용 선크림 (생후 6개월 이후)'],
+    ['ck_out_6','접이식 기저귀 매트']
+  ], twins:[
+    ['ck_tw_out_1','쌍둥이 유모차 — 폭(70~80cm 내외)·현관·엘리베이터 폭 확인'],
+    ['ck_tw_out_2','아기띠 2개 (보호자 각 1개)']
+  ] },
+  { id:'cloth', pic:'clothes-rack', name:'아기 의류', items:[
+    ['ck_cloth_1','배냇저고리 3~4벌', true],
+    ['ck_cloth_2','내복·우주복 5~6벌', true],
+    ['ck_cloth_3','속싸개·겉싸개 2~3장', true],
+    ['ck_cloth_4','양말·모자·손싸개', true],
+    ['ck_cloth_5','3~6개월 사이즈 조금 (금방 큼)']
+  ], twins:[
+    ['ck_tw_cloth_1','배냇저고리·내복·우주복 2배 여유분']
+  ] }
+];
+
+const NOT_BUY = [
+  ['젖병 소독기', '냄비에 끓는 물로 소독할 수 있어요'],
+  ['신생아 신발', '걷기 전에는 필요 없어요'],
+  ['아기 옷 대량 구매', '금방 커서 몇 벌이면 충분해요'],
+  ['기저귀 대량 구매', '사이즈가 금방 바뀌어요'],
+  ['아기 베개·범퍼·쿠션', '질식 위험이 있어 쓰지 않아요'],
+  ['유모차 (신생아 시기)', '초기에는 아기띠로 충분한 경우가 많아요']
+];
+
+const RENT_TIPS = [
+  '유축기는 보건소에서 무료·저렴하게 대여할 수 있어요.',
+  '카시트·유모차는 중고도 괜찮지만 사고 이력·파손·리콜 여부를 꼭 확인하세요.',
+  '아기 옷·장난감은 물려받기·중고 거래로 충분해요.',
+  '아기 침대는 안전 기준에 맞는 것만, 베개·쿠션은 사용하지 마세요.'
+];
+
+/* 공식 출처 */
+const SRC = {
+  nhisVoucher: { label:'국민건강보험공단 — 임신·출산 진료비 지원제도', url:'https://www.nhis.or.kr/nhis/policy/wbhada13900m01.do' },
+  govVoucher:  { label:'정부24 — 건강보험 임신·출산 진료비 지원', url:'https://www.gov.kr/portal/rcvfvrSvc/dtlEx/SD0000007672' },
+  bokjiro2027: { label:'복지로 — 2027년 복지예산 확정 소식', url:'https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1310715_1114.html' },
+  korea2027:   { label:'대한민국 정책브리핑 — 아이맞이지원금과 아동기본수당 도입', url:'https://www.korea.kr/news/policyFocusView.do?newsId=148971130&pkgId=49500845' },
+  bokjiro:     { label:'복지로', url:'https://www.bokjiro.go.kr' },
+  gov:         { label:'정부24', url:'https://www.gov.kr' },
+  work24:      { label:'고용24', url:'https://www.work24.go.kr' },
+  childcare:   { label:'아이사랑 — 보육·유아교육', url:'https://www.childcare.go.kr' },
+  nhis:        { label:'국민건강보험공단', url:'https://www.nhis.or.kr' }
+};
+
+/* ---------- 육아 수첩 — 앱 로직 ---------- */
+(function () {
+  'use strict';
+
+  var LS_PROFILE = 'bg_profile';
+  var LS_LOCAL = 'bg_local_benefits';
+  var LS_EVENTS = 'bg_local_events';
+  var LS_CUSTOM = 'bg_custom_items';
+  var CHK_PREFIX = 'bg_chk_';
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); return true; } catch (e) { return false; } }
+  };
+
+  var DEFAULT_PROFILE = {
+    birthDate: '', childName: '', order: '1', fetus: '1', sido: '서울', district: '',
+    area: 'basic', care: 'home', work: 'employee', startStage: 'auto'
+  };
+
+  var profile = clone(DEFAULT_PROFILE);
+  var checks = new Set();
+  var locals = [];
+  var events = [];
+  var eventsText = '';
+  var customs = [];
+
+  var ui = { tab: 'benefits', profileOpen: false, openStage: null, showEarlier: false, closedCats: {}, detail: null };
+  var lastCards = [];
+  var lastCalc = null;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function safeJSON(s, fb) { try { var v = JSON.parse(s); return v == null ? fb : v; } catch (e) { return fb; } }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+  }
+
+  /* ---------- 아이 이름(태명) ---------- */
+  function cleanChildName(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 20); }
+  function childNameOf(p) { return cleanChildName(p && p.childName); }
+  function hasBatchim(s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return false;
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return ((c - 0xAC00) % 28) !== 0;
+  }
+  function withJosa(word, afterBatchim, afterNoBatchim) { return word + (hasBatchim(word) ? afterBatchim : afterNoBatchim); }
+
+  /* ---------- 날짜 ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function parseDate(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null;
+    var p = s.split('-');
+    var y = +p[0], m = +p[1], d = +p[2];
+    var dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function todayDate() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function dateStr(dt) { return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()); }
+  function diffDays(a, b) { return Math.round((b - a) / 86400000); }
+  function fullMonths(birth, now) {
+    var m = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+    if (now.getDate() < birth.getDate()) m--;
+    return Math.max(0, m);
+  }
+
+  /* ---------- 숫자 표기 ---------- */
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  function fmtWon(won) {
+    won = Math.round(won);
+    if (won >= 100000000) {
+      var eok = Math.floor(won / 100000000);
+      var man = Math.round((won % 100000000) / 10000);
+      return eok + '억' + (man ? ' ' + fmt(man) + '만' : '') + ' 원';
+    }
+    if (won % 10000 === 0) return fmt(won / 10000) + '만 원';
+    return fmt(won) + '원';
+  }
+  function heroParts(won) {
+    won = Math.round(won);
+    if (won >= 100000000) return { num: fmt(Math.floor(won / 100000000)) + '억 ' + fmt(Math.round((won % 100000000) / 10000)), unit: '만 원' };
+    if (won % 10000 === 0) return { num: fmt(won / 10000), unit: '만 원' };
+    return { num: fmt(won), unit: '원' };
+  }
+
+  /* ---------- 단계 ---------- */
+  var STAGE_INDEX = {};
+  STAGES.forEach(function (s, i) { STAGE_INDEX[s.id] = i; });
+  var COARSE_TO_STAGE = { prep: 'preg_early', preg: 'preg_mid', newborn: 'newborn', infant: 'm2_6', toddler: 'y1_3', school: 'elementary' };
+  var STAGE_TO_COARSE = { preg_early: 'prep', preg_mid: 'preg', preg_late: 'preg', newborn: 'newborn', m2_6: 'infant', m7_12: 'infant', y1_3: 'toddler', y4_6: 'toddler', elementary: 'school' };
+
+  function computeCurrent(p) {
+    var birth = parseDate(p.birthDate);
+    if (!birth) return null;
+    var now = todayDate();
+    if (dateStr(birth) > dateStr(now)) {
+      var daysLeft = diffDays(now, birth);
+      var gaDays = 280 - daysLeft;
+      var gaWeeks = Math.max(0, Math.floor(gaDays / 7));
+      var stageId = gaWeeks < 13 ? 'preg_early' : (gaWeeks < 28 ? 'preg_mid' : 'preg_late');
+      var label = gaWeeks < 4 ? ('출산까지 ' + daysLeft + '일') : ('임신 ' + gaWeeks + '주 · 출산까지 ' + daysLeft + '일');
+      return { stageId: stageId, label: label, gaWeeks: gaWeeks, daysLeft: daysLeft, pregnant: true, passed: false };
+    }
+    var ageDays = diffDays(birth, now);
+    var ageMonths = fullMonths(birth, now);
+    var ageYears = Math.floor(ageMonths / 12);
+    var id, lab, passed = false;
+    if (ageDays <= 60) { id = 'newborn'; lab = '생후 ' + ageDays + '일'; }
+    else if (ageMonths < 7) { id = 'm2_6'; lab = '생후 ' + ageMonths + '개월'; }
+    else if (ageMonths < 12) { id = 'm7_12'; lab = '생후 ' + ageMonths + '개월'; }
+    else if (ageYears < 4) { id = 'y1_3'; lab = '만 ' + ageYears + '세'; }
+    else if (ageYears < 7) { id = 'y4_6'; lab = '만 ' + ageYears + '세'; }
+    else if (ageYears < 13) { id = 'elementary'; lab = '만 ' + ageYears + '세'; }
+    else { id = 'elementary'; lab = '만 ' + ageYears + '세 · 지원 연령 지남'; passed = true; }
+    return { stageId: id, label: lab, ageDays: ageDays, ageMonths: ageMonths, ageYears: ageYears, pregnant: false, passed: passed };
+  }
+
+  function effectiveStage(p) {
+    if (p.startStage && p.startStage !== 'auto' && STAGE_INDEX[p.startStage] !== undefined) return p.startStage;
+    var cur = computeCurrent(p);
+    return cur ? cur.stageId : STAGES[0].id;
+  }
+
+  /* ---------- 지원금 규칙 (2026-12-03 확정 예산 · 공식 자료 기준) ---------- */
+  var RULES = {
+    newMeetBasic: { 1: 10000000, 2: 12000000, 3: 15000000 }, /* 기본지역 */
+    newMeetPreferAdd: 5000000,                                /* 우대지역 태아 1명당 */
+    newBase: { basic: 200000, prefer: 300000 },              /* 1명당 월 */
+    baseMonths: 156,                                          /* 13세 생일 도달 달의 전달까지 */
+    newHome: 300000,                                          /* 0~1세 가정양육 1명당 월 */
+    homeMonths: 24,
+    oldFirstMeet: { 1: 2000000, 2: 3000000 },
+    oldParent0: 1000000,                                      /* 0세 월 (1명당) */
+    oldParent1: 500000,                                       /* 1세 월 (1명당) */
+    oldChild: 100000,                                         /* 월 (1명당) */
+    oldChildMonths: 95,
+    voucherSingle: 1000000,
+    voucherMultiBase: 1400000,
+    voucherPerFetus: 1000000
+  };
+
+  function ranksFor(order, fetus) {
+    var out = [];
+    for (var i = 0; i < fetus; i++) out.push(Math.min(3, order + i));
+    return out;
+  }
+  function ordName(r) { return r >= 3 ? '셋째 이상' : (r === 2 ? '둘째' : '첫째'); }
+  function sysOf(p) { return (p.birthDate && p.birthDate < '2027-01-01') ? 'old' : 'new'; }
+  function voucherAmount(fetus) {
+    if (fetus <= 1) return RULES.voucherSingle;
+    return RULES.voucherMultiBase + (fetus * RULES.voucherPerFetus - RULES.voucherMultiBase);
+  }
+  function voucherExtra(fetus) {
+    if (fetus <= 1) return 0;
+    return fetus * RULES.voucherPerFetus - RULES.voucherMultiBase;
+  }
+
+  function expectedTotal(c) {
+    /* breakdown과 다른 코드 경로로 한 번 더 계산하는 교차검증용 */
+    var e = 0;
+    for (var i = 0; i < c.fetus; i++) {
+      var rank = Math.min(3, c.order + i);
+      if (c.sys === 'new') {
+        e += RULES.newMeetBasic[rank];
+        e += RULES.newBase[c.area] * RULES.baseMonths;
+        if (c.care === 'home') e += RULES.newHome * RULES.homeMonths;
+      } else {
+        e += rank >= 2 ? RULES.oldFirstMeet[2] : RULES.oldFirstMeet[1];
+        e += RULES.oldParent0 * 12 + RULES.oldParent1 * 12;
+        e += RULES.oldChild * RULES.oldChildMonths;
+      }
+    }
+    if (c.sys === 'new' && c.area === 'prefer') e += RULES.newMeetPreferAdd * c.fetus;
+    return e;
+  }
+
+  function crossCheckTotals(c) {
+    var sumBreakdown = c.breakdown.reduce(function (s, b) { return s + b.amountWon; }, 0);
+    var expect = expectedTotal(c);
+    var ok = (sumBreakdown === c.total) && (expect === c.total);
+    if (!ok) { try { console.warn('[육아 수첩] 합계 교차검증 불일치', { total: c.total, sumBreakdown: sumBreakdown, expect: expect }); } catch (e) {} }
+    return ok;
+  }
+
+  function calcBenefits(p) {
+    var sys = sysOf(p);
+    var fetus = Math.min(3, Math.max(1, parseInt(p.fetus, 10) || 1));
+    var order = Math.min(3, Math.max(1, parseInt(p.order, 10) || 1));
+    var area = p.area === 'prefer' ? 'prefer' : 'basic';
+    var care = p.care === 'center' ? 'center' : 'home';
+    var work = p.work || 'employee';
+    var ranks = ranksFor(order, fetus);
+    var c = { sys: sys, fetus: fetus, order: order, area: area, care: care, work: work, ranks: ranks, breakdown: [], total: 0, check: true };
+    if (sys === 'new') {
+      var meet = 0;
+      ranks.forEach(function (r) { meet += RULES.newMeetBasic[r]; });
+      if (area === 'prefer') meet += RULES.newMeetPreferAdd * fetus;
+      c.meet = meet;
+      c.baseMonthly = RULES.newBase[area] * fetus;
+      c.homeMonthly = RULES.newHome * fetus;
+      c.baseTotal = c.baseMonthly * RULES.baseMonths;
+      c.homeTotal = care === 'home' ? c.homeMonthly * RULES.homeMonths : 0;
+      c.breakdown.push({ id: 'n_meet', name: '아이맞이지원금', amountWon: meet });
+      c.breakdown.push({ id: 'n_base', name: '아동기본수당', amountWon: c.baseTotal });
+      if (c.homeTotal > 0) c.breakdown.push({ id: 'n_home', name: '가정보육 가산금', amountWon: c.homeTotal });
+    } else {
+      var meetOld = 0;
+      ranks.forEach(function (r) { meetOld += (r >= 2 ? RULES.oldFirstMeet[2] : RULES.oldFirstMeet[1]); });
+      c.meet = meetOld;
+      c.parentTotal = fetus * (RULES.oldParent0 * 12 + RULES.oldParent1 * 12);
+      c.childTotal = fetus * RULES.oldChild * RULES.oldChildMonths;
+      c.breakdown.push({ id: 'o_first', name: '첫만남이용권', amountWon: meetOld });
+      c.breakdown.push({ id: 'o_parent', name: '부모급여', amountWon: c.parentTotal });
+      c.breakdown.push({ id: 'o_child', name: '아동수당', amountWon: c.childTotal });
+    }
+    c.total = c.breakdown.reduce(function (s, b) { return s + b.amountWon; }, 0);
+    c.check = crossCheckTotals(c);
+    return c;
+  }
+
+  function monthlyNow(c, cur) {
+    var fetus = c.fetus;
+    if (c.sys === 'new') {
+      if (!cur) return { won: c.baseMonthly + (c.care === 'home' ? c.homeMonthly : 0), unborn: true };
+      if (cur.pregnant) return { won: c.baseMonthly + (c.care === 'home' ? c.homeMonthly : 0), unborn: true };
+      var w = 0;
+      if (cur.ageMonths < RULES.baseMonths) w += c.baseMonthly;
+      if (cur.ageMonths < RULES.homeMonths && c.care === 'home') w += c.homeMonthly;
+      return { won: w, unborn: false };
+    }
+    if (!cur || cur.pregnant) return { won: RULES.oldParent0 * fetus + RULES.oldChild * fetus, unborn: true };
+    var o = 0;
+    if (cur.ageMonths < 12) o += RULES.oldParent0 * fetus;
+    else if (cur.ageMonths < 24) o += RULES.oldParent1 * fetus;
+    if (cur.ageMonths <= RULES.oldChildMonths) o += RULES.oldChild * fetus;
+    return { won: o, unborn: false };
+  }
+
+  /* ---------- 지원금 카드 데이터 ---------- */
+  function buildCards(p, c) {
+    var cards = [];
+    var sys = c.sys, fetus = c.fetus, area = c.area, care = c.care, work = c.work, ranks = c.ranks;
+    var pref = area === 'prefer';
+    var areaName = pref ? '우대지역' : '기본지역';
+    var fetTxt = fetus > 1 ? (' × ' + fetus + '명') : '';
+    var multi = fetus > 1;
+
+    if (sys === 'new') {
+      var meetSub = ranks.map(function (r) { return ordName(r) + ' ' + fmtWon(RULES.newMeetBasic[r]); }).join(' + ') + (pref ? ' + 우대 ' + fmtWon(RULES.newMeetPreferAdd) + fetTxt : '');
+      cards.push({
+        id: 'n_meet', name: '아이맞이지원금', status: 'planned', est: true, match: null, fetusNote: true,
+        amount: fmtWon(c.meet), sub: meetSub,
+        desc: '2027년 1월 1일 이후 출생아부터. 기본지역 첫째 1,000만 / 둘째 1,200만 / 셋째 이상 1,500만 원, 우대지역은 태아 1명당 +500만 원. 분기별 4회 나눠 지급할 예정이에요.',
+        how: '분기별 4회 분할 지급', where: '복지로·정부24·주민센터 (출생신고 시 신청)',
+        when: '출생 후 신청 — 회차별 금액·신청 방법·첫 지급일은 시행령 발표 전',
+        target: '2027년 1월 1일 이후 출생아 (2027년 1~6월 출생아도 7월 이후 차액 소급 정산)',
+        basis: meetSub + ' = ' + fmtWon(c.meet) + (multi ? ' · 태아 순서부터 순차 합산(다태아 세부 지침 발표 전 예상치)' : ''),
+        docs: '출생신고 시 주민센터에서 함께 신청하는 방식으로 예상돼요. 세부 서류는 시행령·지자체 공고 확인',
+        sources: [SRC.bokjiro2027, SRC.korea2027],
+        note: '2027 개편·다태아 세부 지침 발표 전 예상치 · 다태아 세부 산정 기준은 신청 시점 복지로·지자체 공고 확인'
+      });
+      var baseOne = RULES.newBase[area];
+      cards.push({
+        id: 'n_base', name: '아동기본수당', status: 'planned', est: true, match: null, fetusNote: true,
+        amount: '월 ' + fmtWon(c.baseMonthly),
+        sub: areaName + ' 1명당 월 ' + fmtWon(baseOne) + (multi ? ' × ' + fetus + '명' : '') + ' · 13세 생일 전달까지 156개월',
+        desc: '13세 미만 아동에게 매월 지급. 기본지역 20만 원, 우대지역 30만 원이며, 절반은 현금·절반은 지역사랑상품권 등으로 받아요.',
+        how: '매월 지급 (현금 50% + 지역사랑상품권 등 50%)', where: '복지로·정부24·주민센터',
+        when: '출생 후 신청 — 2027년 1~6월 출생아는 7월 이후 차액 정산',
+        target: '13세 미만 아동 (13세 생일이 도래하는 달의 전달까지)',
+        basis: '월 ' + fmtWon(c.baseMonthly) + ' × 156개월 = ' + fmtWon(c.baseTotal) + (multi ? ' (1명당 월 ' + fmtWon(baseOne) + ' × ' + fetus + '명)' : ''),
+        docs: '출생신고 시 함께 신청(행복출산 원스톱 예상). 세부 서류는 시행령·공고 확인',
+        sources: [SRC.bokjiro2027, SRC.korea2027]
+      });
+      var isHome = care === 'home';
+      cards.push({
+        id: 'n_home', name: '가정보육 가산금', status: 'planned', est: true, match: isHome ? null : false,
+        tagNote: isHome ? '' : '어린이집 이용 — 해당 없음', fetusNote: true,
+        amount: '월 +' + fmtWon(c.homeMonthly),
+        sub: '0~1세(24개월) 가정양육 · 1명당 월 30만 원' + (multi ? ' × ' + fetus + '명 · 2년 ' + fmtWon(c.homeMonthly * 24) : ' · 연 360만 원, 2년 720만 원'),
+        desc: '어린이집 등을 이용하지 않고 가정에서 보육하는 0~1세(24개월) 아동에게 매월 30만 원 현금 추가 지급. 어린이집을 이용하면 가산금 대신 보육료 지원을 받아요.',
+        how: '매월 현금', where: '복지로·정부24·주민센터',
+        when: '출생 후 신청 — 1~6월 출생아 소급 여부는 시행령 발표 전',
+        target: '가정에서 보육하는 0~1세(24개월) 아동',
+        basis: '월 ' + fmtWon(c.homeMonthly) + ' × 24개월 = ' + fmtWon(c.homeMonthly * 24) + (multi ? ' (1명당 월 30만 원 × ' + fetus + '명)' : ''),
+        docs: '출생신고 시 함께 신청(행복출산 원스톱 예상). 세부 서류는 시행령·공고 확인',
+        sources: [SRC.bokjiro2027, SRC.korea2027],
+        note: isHome ? '' : '현재 보육 형태가 ‘어린이집 등 이용’이라 예상 총액에는 포함하지 않았어요. 가정양육으로 바꾸면 자동 반영돼요.'
+      });
+    } else {
+      var fmParts = ranks.map(function (r) { return ordName(r) + ' ' + fmtWon(r >= 2 ? RULES.oldFirstMeet[2] : RULES.oldFirstMeet[1]); }).join(' + ');
+      cards.push({
+        id: 'o_first', name: '첫만남이용권', status: 'confirmed', est: false, match: null, fetusNote: true,
+        amount: fmtWon(c.meet), sub: fmParts,
+        desc: '출생아 1명당 국민행복카드 바우처. 첫째 200만 원, 둘째 이상 300만 원. 다태아는 출생 순서대로 각각 지급해요.',
+        how: '국민행복카드 바우처', where: '주민센터·복지로·정부24 (출생신고 시 신청)',
+        when: '출생일부터 1년 이내', target: '2026년 이전 출생아',
+        basis: fmParts + ' = ' + fmtWon(c.meet),
+        docs: '출생신고서(또는 출생증명서)·신청서, 신분증',
+        sources: [SRC.bokjiro]
+      });
+      cards.push({
+        id: 'o_parent', name: '부모급여', status: 'confirmed', est: false, match: null, fetusNote: true,
+        amount: '0세 월 ' + fmtWon(RULES.oldParent0 * fetus) + ' · 1세 월 ' + fmtWon(RULES.oldParent1 * fetus),
+        sub: '아동 1명당 0세 월 100만·1세 월 50만' + fetTxt + ' · 어린이집 이용 시 보육료 차액',
+        desc: '0세(0~11개월) 월 100만 원, 1세(12~23개월) 월 50만 원. 아동 1인당 지급하며, 어린이집 이용 시 보육료 차액으로 지급해요.',
+        how: '매월 현금 (어린이집 이용 시 보육료 차액)', where: '주민센터·복지로·정부24',
+        when: '출생일 포함 60일 이내 신청 시 출생월부터 지급 (아동 0~23개월)',
+        target: '0~1세(0~23개월) 아동',
+        basis: (multi ? '1명당 ' : '') + '(월 ' + fmtWon(RULES.oldParent0) + ' × 12개월) + (월 ' + fmtWon(RULES.oldParent1) + ' × 12개월)' + (multi ? ' × ' + fetus + '명' : '') + ' = ' + fmtWon(c.parentTotal),
+        docs: '신청서, 신분증, 통장 사본(본인 명의)',
+        sources: [SRC.bokjiro]
+      });
+      cards.push({
+        id: 'o_child', name: '아동수당', status: 'confirmed', est: false, match: null, fetusNote: true,
+        amount: '월 ' + fmtWon(RULES.oldChild * fetus),
+        sub: '만 0~7세(95개월)' + fetTxt + ' · 비수도권·인구감소 지역은 지자체 추가 지원이 있을 수 있음',
+        desc: '만 0~7세(95개월) 아동에게 매월 10만 원. 2026년 3월 개정 아동수당법으로 2027년 만 10세 미만, 2030년 만 13세 미만까지 단계 확대 예정이에요.',
+        how: '매월 현금', where: '주민센터·복지로·정부24',
+        when: '출생 후 60일 이내 신청 시 출생월부터 소급 (이후 언제든 신청 가능)',
+        target: '만 0~7세(95개월) 아동',
+        basis: '월 ' + fmtWon(RULES.oldChild * fetus) + ' × 95개월 = ' + fmtWon(c.childTotal) + ' (현행 95개월 기준 · 연령 확대 시 기간 늘어남)',
+        docs: '신청서, 신분증, 통장 사본',
+        sources: [SRC.bokjiro]
+      });
+    }
+
+    /* 공통 필수 지원금 */
+    var vAmt = voucherAmount(fetus);
+    cards.push({
+      id: 'c_voucher', name: '임신·출산 진료비 바우처', status: 'confirmed', est: false, match: null, fetusNote: true,
+      amount: fmtWon(vAmt),
+      sub: fetus === 1 ? '단태아 임신 1회당 100만 원 · 다태아는 140만 원 + 추가지급'
+        : '다태아 기본 140만 + 추가지급 ' + fmtWon(voucherExtra(fetus)) + ' (태아당 100만 원 기준)',
+      desc: '임신·출산(유산·사산 포함) 확인 시 국민행복카드 바우처로 지급해요. 산전 검사·진료비·약제비에 사용할 수 있어요. 분만취약지 30일 이상 거주 시 +20만 원.',
+      how: '국민행복카드 바우처 (분만예정일·출산일부터 2년 내 사용)',
+      where: '국민건강보험공단·전담 카드사·정부24·보건소',
+      when: '임신 확인 후~분만예정일·출산일부터 2년 이내 신청',
+      target: '임신·출산(유산·사산 포함)이 확인된 건강보험 가입자·피부양자',
+      basis: fetus === 1 ? '단태아 임신 1회당 100만 원'
+        : '다태아 기본 140만 원 + 추가지급 ' + fmtWon(voucherExtra(fetus)) + ' = ' + fmtWon(vAmt) + ' (2태아 60만·3태아 160만 추가)',
+      docs: '건강보험 임신·출산 진료비 지급 신청서(산부인과 확인) · 다태아 추가지급은 ‘건강보험 임신·출산 추가 지급 신청서’ + 20주 이상 유지 진단서(임신 중) 또는 출생증명서(출산 후) — 공단 지사 방문·우편·팩스(금융기관 불가)',
+      sources: [SRC.nhisVoucher, SRC.govVoucher],
+      note: fetus > 1 ? '다태아 추가지급분은 공단 지사에 별도 신청(방문·우편·팩스, 금융기관 불가) · 20주 이상 유지 진단서/출생증명서 필요' : ''
+    });
+
+    var isEmp = work === 'employee';
+    cards.push({
+      id: 'c_maternity', name: '출산전후휴가 급여', status: 'confirmed', est: false,
+      match: isEmp ? true : false, tagNote: isEmp ? '' : '직장인(고용보험)만 해당', fetusNote: true,
+      amount: fetus === 1 ? '단태아 90일' : '다태아 120일',
+      sub: '단태아 90일 · 미숙아 100일 · 다태아 120일 (직장인·고용보험)',
+      desc: '출산 전후로 주어지는 유급 휴가. 단태아 90일, 미숙아 100일, 다태아 120일이에요. 출산 후 최소 60일(다태아)은 휴가에 배정돼야 해요.',
+      how: '유급 휴가 (급여 상한: 단태아 월 220만 원·총 660만 원 / 다태아 총 880만 원)',
+      where: '회사·고용24 (고용보험 가입자)',
+      when: '출산 예정일 전후 — 출산 후 최소 60일(다태아)은 휴가에 배정',
+      target: '고용보험에 가입된 직장인',
+      basis: fetus === 1 ? '단태아 90일 · 급여 상한 월 220만 원(총 660만 원)' : '다태아 120일 · 급여 상한 총 880만 원',
+      docs: '출산전후휴가급여 신청서, 출생증명서 등 (고용24 안내 확인)',
+      sources: [SRC.work24]
+    });
+    cards.push({
+      id: 'c_pat_leave', name: '배우자 출산휴가', status: 'confirmed', est: false,
+      match: isEmp ? true : false, tagNote: isEmp ? '' : '직장인(고용보험)만 해당',
+      amount: '유급 20일', sub: '출산 후 120일 이내 분할 사용 · 20일분 급여 상한 1,684,210원',
+      desc: '배우자가 출산하면 유급 20일. 출산 후 120일 이내에 나눠 쓸 수 있어요.',
+      how: '유급 휴가 (20일분 급여 상한 1,684,210원)', where: '회사 (고용보험 가입자)',
+      when: '출산 후 120일 이내', target: '배우자가 출산한 근로자',
+      basis: '유급 20일 · 20일분 급여 상한 1,684,210원',
+      docs: '출생증명서 등 회사 규정에 따름',
+      sources: [SRC.work24]
+    });
+    var isSelf = work === 'self';
+    cards.push({
+      id: 'c_unemp_birth', name: '고용보험 미가입자 출산급여', status: 'confirmed', est: false,
+      match: isSelf ? true : false, tagNote: isSelf ? '' : '자영업·프리랜서만 해당',
+      amount: '150만 원', sub: '월 50만 원 × 3개월 · 고용보험 미가입 자영업·프리랜서·1인 사업자',
+      desc: '고용보험에 가입되지 않은 자영업·프리랜서·1인 사업자 등이 출산하면 월 50만 원씩 3개월(총 150만 원)을 받아요.',
+      how: '현금 (월 50만 원 × 3개월)', where: '고용24·거주지 고용센터',
+      when: '출산일(유산·사산일)부터 12개월 이내',
+      target: '고용보험 미가입 출산 여성 (세부 자격은 고용24 확인)',
+      basis: '월 50만 원 × 3개월 = 150만 원',
+      docs: '신청서, 출생증명서(또는 유산·사산 증명), 사업자등록증 등',
+      sources: [SRC.work24]
+    });
+    cards.push({
+      id: 'c_parental', name: '육아휴직 급여·육아기 근로시간 단축', status: 'confirmed', est: false, match: null,
+      amount: '육아휴직 급여', sub: '직장인 · 부모 각각 사용 · 육아기 근로시간 단축',
+      desc: '부모가 육아휴직·육아기 근로시간 단축을 사용할 수 있어요. 세부 지급액·기간은 고용24에서 확인해 주세요.',
+      how: '매월 급여 (고용보험 가입자)', where: '회사·고용24',
+      when: '출산 후~자녀 취학 전 등 제도별 기간 확인', target: '고용보험 가입자 (자녀 양육 중)',
+      basis: '육아휴직 급여 — 세부 지급액·기간은 고용24 확인',
+      docs: '육아휴직 급여 신청서, 사업주 확인서 등',
+      sources: [SRC.work24]
+    });
+    cards.push({
+      id: 'c_elec', name: '출산가구 전기료 30% 경감', status: 'confirmed', est: false, match: null,
+      amount: '월 최대 1.6만 원 · 3년', sub: '출산가구 전기요금 30% 경감 (출생일부터 3년)',
+      desc: '출산가구의 전기요금을 30% 경감해 줘요. 한 달 최대 1만 6천 원, 출생일로부터 3년간.',
+      how: '전기요금 감면 (월 최대 1.6만 원)', where: '한국전력·주민센터 (한전 고객센터)',
+      when: '출생 후 신청', target: '출산가구',
+      basis: '월 최대 1.6만 원 × 3년',
+      docs: '신분증, 주민등록등본 등',
+      sources: [SRC.bokjiro]
+    });
+    cards.push({
+      id: 'c_ktx', name: '다자녀·출산 가구 KTX·SRT 할인', status: 'confirmed', est: false, match: null,
+      amount: '운임 할인', sub: '다자녀·출산 가구 · 임산부(맘편한 KTX·SRT) 할인',
+      desc: '다자녀·출산 가구를 위한 KTX·SRT 할인 제도가 있어요. 임산부는 정부24 ‘맘편한 임신’에서 맘편한 KTX·SRT 할인을 신청할 수 있어요.',
+      how: '운임 할인 (제도·등급별 상이)', where: '정부24(맘편한 임신)·코레일·SRT',
+      when: '임신 확인 후~출산 후 1년(맘편한) 등 제도별 확인',
+      target: '다자녀·출산 가구, 임산부',
+      basis: '대상·할인율은 코레일·SRT 공지 확인',
+      docs: '맘편한 임신 신청 시 임신 확인 자료',
+      sources: [SRC.gov]
+    });
+    cards.push({
+      id: 'c_infert', name: '난임·산후조리 지원', status: 'confirmed', est: false, match: null,
+      amount: '난임 시술비 · 산후도우미', sub: '난임부부 시술비 지원 · 산모·신생아 건강관리',
+      desc: '난임부부 시술비 지원(소득 기준)과 산모·신생아 건강관리(산후도우미), 지자체 산후조리 지원이 있어요. 산후도우미는 출산예정일 40일 전부터 출산일 30일 이내 신청할 수 있어요.',
+      how: '시술비 지원·방문 돌봄 서비스', where: '보건소·복지로·정부24',
+      when: '난임 시술 전 / 산후도우미: 출산예정일 40일 전~출산일 30일 이내',
+      target: '난임부부(소득 기준), 출산 가정',
+      basis: '세부 금액은 보건소·복지로 공고 확인',
+      docs: '신청서, 소득 증빙 등 (기관 안내 확인)',
+      sources: [SRC.bokjiro, SRC.gov]
+    });
+    cards.push({
+      id: 'c_idol', name: '아이돌봄서비스', status: 'confirmed', est: false, match: null,
+      amount: '시간제·종일제', sub: '돌봄이 필요한 가정에 아이돌보미 방문',
+      desc: '맞벌이·다자녀 등 돌봄이 필요한 가정에 아이돌보미가 방문해 돌봐 주는 서비스. 소득·유형에 따라 정부 지원이 있어요.',
+      how: '방문 돌봄 (이용 유형에 따라 본인부담)', where: '복지로·주민센터',
+      when: '이용 희망 시 수시 (지자체 공고 확인)',
+      target: '맞벌이·다자녀 등 돌봄이 필요한 가정',
+      basis: '정부 지원 비율은 소득 기준별 상이',
+      docs: '신청서, 소득·가족 증빙',
+      sources: [SRC.bokjiro]
+    });
+    cards.push({
+      id: 'c_loan', name: '신생아 특례 대출', status: 'confirmed', est: false, match: null,
+      amount: '저리 대출', sub: '신생아를 둔 무주택·1주택 가구 대상',
+      desc: '신생아를 둔 가구의 내집마련·전세자금을 낮은 금리로 빌려 주는 대출. 소득·자산·주택 요건을 꼭 확인해 주세요.',
+      how: '대출 (요건 충족 시)', where: '주택도시기금·은행',
+      when: '출산 후 신청 (기간·요건 확인)', target: '신생아를 둔 무주택·1주택 가구',
+      basis: '소득·자산·대출 한도 등 요건 확인 필요',
+      docs: '가족관계증명서, 소득 증빙 등',
+      sources: [SRC.bokjiro]
+    });
+    return cards;
+  }
+
+  function statusLabel(s) { return s === 'planned' ? '개편 예정·예산확정' : (s === 'local' ? '지역별 상이' : '확정'); }
+  function statusCls(s) { return s === 'planned' ? 'st-plan' : (s === 'local' ? 'st-local' : 'st-ok'); }
+
+  var BENEFIT_NAMES = {
+    n_meet: '아이맞이지원금 신청', n_base: '아동기본수당 신청', n_home: '가정보육 가산금 신청',
+    o_first: '첫만남이용권 신청', o_parent: '부모급여 신청', o_child: '아동수당 신청',
+    c_voucher: '임신·출산 진료비 바우처(국민행복카드) 신청', c_maternity: '출산전후휴가 확인',
+    c_pat_leave: '배우자 출산휴가 확인', c_unemp_birth: '고용보험 미가입자 출산급여 신청',
+    c_parental: '육아휴직·근로시간 단축 확인', c_elec: '출산가구 전기료 경감 신청',
+    c_ktx: 'KTX·SRT 할인 확인', c_infert: '난임·산후조리 지원 확인', c_idol: '아이돌봄서비스 알아보기', c_loan: '신생아 특례 대출 알아보기'
+  };
+
+  var CHK_TEXT = {};
+  STAGES.forEach(function (st) {
+    SEC_ORDER.forEach(function (k) { st.sections[k].forEach(function (it) { CHK_TEXT[it[0]] = it[1]; }); });
+    (st.twins || []).forEach(function (it) { CHK_TEXT[it[0]] = it[2]; });
+  });
+  CHECK_CATS.forEach(function (cat) {
+    cat.items.forEach(function (it) { CHK_TEXT[it[0]] = it[1]; });
+    (cat.twins || []).forEach(function (it) { CHK_TEXT[it[0]] = it[1]; });
+  });
+
+  /* ---------- 저장 ---------- */
+  function loadChecksFromStorage() {
+    checks = new Set();
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(CHK_PREFIX) === 0) keys.push(k); }
+      keys.forEach(function (k) { var v = store.get(k); if (v !== null && v !== '0') checks.add(k.slice(CHK_PREFIX.length)); });
+    } catch (e) {}
+  }
+
+  function normalizeProfile(raw) {
+    var p = clone(DEFAULT_PROFILE);
+    if (raw && typeof raw === 'object') {
+      if (parseDate(raw.birthDate)) p.birthDate = raw.birthDate;
+      if (typeof raw.childName === 'string') p.childName = cleanChildName(raw.childName);
+      if (['1', '2', '3'].indexOf(String(raw.order)) >= 0) p.order = String(raw.order);
+      if (['1', '2', '3'].indexOf(String(raw.fetus)) >= 0) p.fetus = String(raw.fetus);
+      if (SIDO_LIST.indexOf(raw.sido) >= 0) p.sido = raw.sido;
+      if (typeof raw.district === 'string') p.district = raw.district.slice(0, 20);
+      if (raw.area === 'prefer' || raw.area === 'basic') p.area = raw.area;
+      if (raw.care === 'center' || raw.care === 'home') p.care = raw.care;
+      if (['employee', 'self', 'none'].indexOf(raw.work) >= 0) p.work = raw.work;
+      if (raw.startStage === 'auto' || STAGE_INDEX[raw.startStage] !== undefined) p.startStage = raw.startStage;
+    }
+    return p;
+  }
+
+  function reloadFromStorage() {
+    profile = normalizeProfile(safeJSON(store.get(LS_PROFILE), null));
+    var ls = safeJSON(store.get(LS_LOCAL), []);
+    locals = Array.isArray(ls) ? ls.filter(function (x) { return x && typeof x === 'object' && x.name; }).map(function (x) {
+      return { name: String(x.name).slice(0, 80), amount: String(x.amount || '').slice(0, 40), where: String(x.where || '').slice(0, 60), note: String(x.note || '').slice(0, 160) };
+    }) : [];
+    var cs = safeJSON(store.get(LS_CUSTOM), []);
+    customs = Array.isArray(cs) ? cs.filter(function (x) { return x && typeof x === 'object' && x.text && x.id; }).map(function (x) {
+      var catOk = CHECK_CATS.some(function (c) { return c.id === x.cat; });
+      return { id: String(x.id), cat: catOk ? x.cat : CHECK_CATS[0].id, text: String(x.text).slice(0, 80) };
+    }) : [];
+    loadEvents();
+    loadChecksFromStorage();
+  }
+
+  function saveProfile() { store.set(LS_PROFILE, JSON.stringify(profile)); }
+  function saveLocals() { store.set(LS_LOCAL, JSON.stringify(locals)); }
+  function saveCustoms() { store.set(LS_CUSTOM, JSON.stringify(customs)); }
+  function setChk(id, on) {
+    if (!id) return;
+    if (on) { checks.add(id); store.set(CHK_PREFIX + id, '1'); }
+    else { checks.delete(id); store.del(CHK_PREFIX + id); }
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 체크박스 라벨 ---------- */
+  function chkLabel(id, textHtml, extraHtml) {
+    var on = checks.has(id);
+    return '<label class="chk' + (on ? ' done' : '') + '"><input type="checkbox" data-chk="' + esc(id) + '"' + (on ? ' checked' : '') + '><span class="cbox"></span><span class="ctext">' + textHtml + (extraHtml || '') + '</span></label>';
+  }
+
+  /* ---------- 헤더 요약 ---------- */
+  function renderHeader() {
+    var cur = computeCurrent(profile);
+    var eff = effectiveStage(profile);
+    var st = STAGES[STAGE_INDEX[eff]];
+    var badge = document.getElementById('psBadge');
+    var main = document.getElementById('psMain');
+    var sub = document.getElementById('psSub');
+    var edit = document.getElementById('psEdit');
+    var cardEl = document.getElementById('profileCard');
+    var tog = document.getElementById('profileToggle');
+    var hasBirth = !!parseDate(profile.birthDate);
+    var order = Math.min(3, Math.max(1, parseInt(profile.order, 10) || 1));
+    var fetus = Math.min(3, Math.max(1, parseInt(profile.fetus, 10) || 1));
+    var fetusName = fetus === 1 ? '단태아' : (fetus === 2 ? '쌍둥이' : '세쌍둥이+');
+    var areaName = profile.area === 'prefer' ? '우대지역' : '기본지역';
+    var careName = profile.care === 'center' ? '어린이집 등 이용' : '가정양육';
+    var cname = childNameOf(profile);
+    var namePrefix = cname ? cname + ' · ' : '';
+    var titleEl = document.getElementById('appTitle');
+    if (titleEl) titleEl.textContent = cname ? (cname + '의 육아 수첩') : '육아 수첩';
+    if (hasBirth && cur) {
+      badge.textContent = cur.label;
+      main.textContent = namePrefix + profile.birthDate + (cur.pregnant ? ' 출산 예정' : ' 출생') + ' · ' + ordName(order) + (fetus > 1 ? ' · ' + fetusName : '') + ' · ' + profile.sido + (profile.district ? ' ' + profile.district : '') + ' · ' + areaName + ' · ' + careName;
+      sub.textContent = '입력한 정보는 이 앱에만 저장되고 밖으로 나가지 않아요.';
+    } else if (profile.startStage !== 'auto') {
+      badge.textContent = st.short + '부터 시작';
+      main.textContent = namePrefix + '날짜 없이 ‘' + st.name + '’ 단계부터 보고 있어요';
+      sub.textContent = '날짜를 넣으면 그 시기를 자동으로 계산해요 — ‘정보 수정’에서 바꿀 수 있어요.';
+    } else {
+      badge.textContent = '시작 전';
+      main.textContent = namePrefix + '출산 예정일을 넣거나 원하는 시작 시기를 골라 보세요';
+      sub.textContent = '임신 준비부터 초등까지 원스톱 · 입력한 정보는 이 앱에만 저장돼요.';
+    }
+    cardEl.classList.toggle('collapsed', !ui.profileOpen);
+    tog.setAttribute('aria-expanded', ui.profileOpen ? 'true' : 'false');
+    edit.textContent = ui.profileOpen ? '접기 ▴' : '정보 수정 ▾';
+  }
+
+  function syncForm() {
+    document.getElementById('fBirth').value = profile.birthDate || '';
+    document.getElementById('fChildName').value = profile.childName || '';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-seg]'), function (b) {
+      b.setAttribute('aria-pressed', profile[b.dataset.seg] === b.dataset.val ? 'true' : 'false');
+    });
+    document.getElementById('fSido').value = profile.sido;
+    document.getElementById('fDistrict').value = profile.district || '';
+    document.getElementById('fWork').value = profile.work;
+    document.getElementById('fStart').value = profile.startStage === 'auto' ? 'auto' : (STAGE_TO_COARSE[profile.startStage] || 'auto');
+  }
+
+  function applyStaticChecks() {
+    Array.prototype.forEach.call(document.querySelectorAll('#panel-tips input[data-chk]'), function (inp) {
+      var on = checks.has(inp.dataset.chk);
+      inp.checked = on;
+      var lab = inp.closest('.chk');
+      if (lab) lab.classList.toggle('done', on);
+    });
+  }
+
+  /* ---------- 지원금 탭 ---------- */
+  function nowCandidates(eff, c) {
+    var sys = c.sys;
+    var core = sys === 'new'
+      ? ['n_meet', 'n_base'].concat(c.care === 'home' ? ['n_home'] : [])
+      : ['o_first', 'o_parent', 'o_child'];
+    var map = {
+      preg_early: ['c_voucher', 'pe_a2', 'pe_h3', 'pe_h1', 'pe_a4'],
+      preg_mid: ['c_voucher', 'pm_a2', 'pm_h1', 'pm_h2', 'pm_h3'],
+      preg_late: ['pl_a1', 'pl_h2', 'pl_h3', 'pl_c1', 'pl_a2'],
+      newborn: ['nb_a1'].concat(core, ['nb_h1']),
+      m2_6: ['m2_h1', 'm2_h6', 'm2_a3', 'm2_h5'].concat(sys === 'old' ? ['o_parent', 'o_child'] : ['n_base']),
+      m7_12: ['m7_h1', 'm7_h2', 'm7_a1', 'm7_a3', 'm7_h5'],
+      y1_3: ['y1_h1', 'y1_h2', 'y1_a2', 'y1_a3', 'c_idol'],
+      y4_6: ['y4_h1', 'y4_h4', 'y4_a3', 'y4_a4'],
+      elementary: ['el_a2', 'el_a1', 'el_h1', 'el_h4']
+    };
+    var ids = map[eff] || map.preg_early;
+    var out = [];
+    ids.forEach(function (id) { if (!checks.has(id)) out.push(id); });
+    return out;
+  }
+
+  function renderBenefits() {
+    var el = document.getElementById('panel-benefits');
+    var p = profile;
+    var cur = computeCurrent(p);
+    var eff = effectiveStage(p);
+    var c = calcBenefits(p);
+    var cards = buildCards(p, c);
+    lastCalc = c; lastCards = cards;
+    var hasBirth = !!parseDate(p.birthDate);
+    var html = '';
+
+    /* hero */
+    if (!hasBirth) {
+      html += '<div class="hero" id="hero">' +
+        '<div class="hero-top"><span class="hb">임신 준비부터 초등까지 원스톱</span></div>' +
+        '<p class="hero-label">예상 총 수령액 (만 12세까지)</p>' +
+        '<p class="hero-total">—</p>' +
+        '<p class="hero-sub">출생일(출산 예정일)을 넣으면 2027 개편 체계·기존 체계를 자동으로 골라 만 12세까지 예상 총액을 계산해 드려요.</p>' +
+        '<button type="button" class="hero-cta" data-open-profile>출산 예정일 입력하기</button>' +
+        '</div>';
+    } else {
+      var hp = heroParts(c.total);
+      var sysBadge = c.sys === 'new' ? '2027 개편 체계 · 개편 예정·예산확정' : '기존 체계 · 확정';
+      var brk = c.breakdown.map(function (b) {
+        return '<li><span>' + esc(b.name) + '</span><b>' + esc(fmtWon(b.amountWon)) + '</b></li>';
+      }).join('');
+      var mNow = monthlyNow(c, cur);
+      var mLine = '';
+      if (mNow && mNow.won > 0) {
+        mLine = '<p class="hero-sub">' + (mNow.unborn ? '출산 후 매월 ' : '지금 받는 지원금: 매월 ') + '<b>' + esc(fmtWon(mNow.won)) + '</b>' + (mNow.unborn ? ' (0세·가정양육 기준)' : '') + '</p>';
+      }
+      var foot;
+      if (c.sys === 'new') {
+        foot = '예상(시행령 확인 필요) · 2026-12-02 국회 의결 예산 기준 · 2027-07-01 시행 예정. 우대지역 명단·회차별 금액·신청 방법은 시행령 발표 전 예상치예요.';
+      } else {
+        foot = '2026-12 기준 현행 제도 · 확정. 임신·출산 진료비 바우처 등 공통 지원금은 아래에서 따로 확인하세요.';
+      }
+      foot += ' · 항목 합산 자동 확인 ' + (c.check ? '✓' : '⚠');
+      html += '<div class="hero" id="hero">' +
+        '<div class="hero-top"><span class="hb">' + esc(sysBadge) + '</span>' + (c.sys === 'new' ? '<span class="hb est">예상(시행령 확인 필요)</span>' : '') + (cur ? '<span class="hb">' + esc(cur.label) + '</span>' : '') + '</div>' +
+        '<p class="hero-label">예상 총 수령액 (만 12세까지)</p>' +
+        '<p class="hero-total" id="heroTotal">' + esc(hp.num) + '<span class="u">' + esc(hp.unit) + '</span></p>' +
+        '<p class="hero-sub">' + esc(c.breakdown.map(function (b) { return b.name; }).join(' + ')) + (c.fetus > 1 ? ' · 태아 ' + c.fetus + '명 기준' : '') + '</p>' +
+        mLine +
+        '<ul class="hero-break" id="heroBreak">' + brk +
+        '<li class="total-row"><span>합계</span><b id="heroSum">' + esc(fmtWon(c.total)) + '</b></li></ul>' +
+        '<p class="hero-foot">' + esc(foot) + '</p>' +
+        '</div>';
+    }
+
+    /* 당장 챙길 것 */
+    var cand = nowCandidates(eff, c).slice(0, 5);
+    var stName = STAGES[STAGE_INDEX[eff]].name;
+    html += '<div class="card now-card">' +
+      '<div class="now-head"><h2>당장 챙길 것</h2><span class="now-stage">' + esc(stName) + '</span></div>';
+    if (cand.length) {
+      html += '<div class="now-list">' + cand.map(function (id) {
+        return chkLabel(id, esc(CHK_TEXT[id] || BENEFIT_NAMES[id] || id));
+      }).join('') + '</div>';
+    } else {
+      html += '<p class="now-empty">이번 시기의 필수 항목을 모두 챙겼어요.</p>';
+    }
+    html += '</div>';
+
+    /* 핵심 지원금 */
+    var coreCards = cards.filter(function (x) { return /^(n_|o_)/.test(x.id); });
+    var commonCards = cards.filter(function (x) { return /^c_/.test(x.id); });
+    var coreNote = hasBirth
+      ? (c.sys === 'new'
+        ? '출산 예정일(' + p.birthDate + ')이 2027-01-01 이후라 개편 체계로 자동 계산했어요. 카드를 누르면 대상·계산 근거·공식 출처가 열려요.'
+        : '출생일(' + p.birthDate + ')이 2027-01-01 이전이라 기존 체계로 자동 계산했어요. 카드를 누르면 대상·계산 근거·공식 출처가 열려요.')
+      : '출산 예정일을 입력하기 전이라 2027 개편 체계로 미리 보여 드려요. 카드를 누르면 대상·계산 근거·공식 출처가 열려요.';
+    html += '<div class="sec-h"><h2>' + (c.sys === 'new' ? '2027년 1월 1일 이후 출생 — 핵심 지원금' : '2026년 이전 출생 — 핵심 지원금') + '</h2>' +
+      '<span class="st ' + (c.sys === 'new' ? 'st-plan' : 'st-ok') + '">' + (c.sys === 'new' ? '개편 예정·예산확정' : '확정') + '</span></div>' +
+      '<p class="sec-note">' + esc(coreNote) + (c.fetus > 1 ? ' · 다태아 세부 산정 기준은 신청 시점 복지로·지자체 공고 확인' : '') + '</p>';
+    html += '<div class="bgrid">' + coreCards.map(renderCard).join('') + '</div>';
+
+    html += '<div class="sec-h"><h2>공통 필수 지원금</h2></div>' +
+      '<p class="sec-note">임신·출산·육아에 공통으로 챙길 수 있는 제도예요. 내 조건에 해당하면 ‘내 조건 해당’ 표시가 붙어요.</p>' +
+      '<div class="bgrid">' + commonCards.map(renderCard).join('') + '</div>';
+
+    /* 지역 지원금 */
+    html += renderLocal(p);
+
+    el.innerHTML = html;
+  }
+
+  function renderCard(card) {
+    var src = card.sources && card.sources[0];
+    var amtCls = 'b-amt' + (String(card.amount).length > 13 ? ' sm' : '');
+    return '<article class="bcard' + (card.match === false ? ' muted' : '') + '" data-benefit="' + esc(card.id) + '">' +
+      '<button type="button" class="b-open" data-open-benefit="' + esc(card.id) + '" aria-label="' + esc(card.name) + ' 자세히 보기">' +
+        '<span class="b-top"><span class="b-name">' + esc(card.name) + '</span><span class="st ' + statusCls(card.status) + '">' + esc(statusLabel(card.status)) + '</span></span>' +
+        '<span class="' + amtCls + '">' + esc(card.amount) + '</span>' +
+        '<span class="b-sub">' + esc(card.sub) + '</span>' +
+        '<span class="b-desc">' + esc(card.desc) + '</span>' +
+        '<span class="b-meta">' +
+          '<span><span class="k">지급 방식</span><span class="v">' + esc(card.how) + '</span></span>' +
+          '<span><span class="k">신청처</span><span class="v">' + esc(card.where) + '</span></span>' +
+          '<span><span class="k">신청 기한</span><span class="v">' + esc(card.when) + '</span></span>' +
+        '</span>' +
+        '<span class="b-tags">' +
+          (card.match === true ? '<span class="tag">내 조건 해당</span>' : '') +
+          (card.match === false && card.tagNote ? '<span class="tag warn">' + esc(card.tagNote) + '</span>' : '') +
+          (card.est ? '<span class="tag warn">예상(시행령 확인 필요)</span>' : '') +
+          '<span class="b-more">자세히 보기 ▾</span>' +
+        '</span>' +
+      '</button>' +
+      '<div class="b-foot">' +
+        (src ? '<a class="pill-link" href="' + esc(src.url) + '" target="_blank" rel="noopener">공식 안내 ↗</a>' : '<span></span>') +
+        chkLabel(card.id, '신청 완료') +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderLocal(p) {
+    var sido = SIDO_LIST.indexOf(p.sido) >= 0 ? p.sido : '서울';
+    var types = REGION_TYPES[sido] || [];
+    var district = p.district ? esc(p.district) : '';
+    var region = p.sido + (p.district ? ' ' + p.district : '');
+    var naverLocal = 'https://search.naver.com/search.naver?query=' + encodeURIComponent(region + ' 출산지원금 육아 지원금');
+    var saved;
+    if (locals.length) {
+      saved = '<div class="lcards">' + locals.map(function (it, i) {
+        return '<div class="lcard"><b>' + esc(it.name) + '</b>' + (it.amount ? '<span class="l-amt">' + esc(it.amount) + '</span>' : '') +
+          (it.where ? '<p>신청처 · ' + esc(it.where) + '</p>' : '') +
+          (it.note ? '<p>' + esc(it.note) + '</p>' : '') +
+          '<button type="button" class="del-btn" data-del-local="' + i + '" aria-label="' + esc(it.name) + ' 삭제">✕</button></div>';
+      }).join('') + '</div>';
+    } else {
+      saved = '<p class="l-empty">아직 저장된 동네 지원금이 없어요. 위 버튼으로 공식 사이트에서 찾아보거나, 아래에서 직접 추가해 보세요.</p>';
+    }
+    return '<div class="sec-h" id="localSection"><h2>' + esc(sido) + ' 지역 지원금</h2><span class="st st-local">지역별 상이</span></div>' +
+      '<p class="sec-note">' + esc(sido) + '에서 많이 챙기는 대표 지원 유형이에요. 시·군·구마다 대상·금액·기한이 달라서 정확한 금액은 단정하지 않아요 — 지역별 공고를 꼭 확인해 주세요.</p>' +
+      '<div class="card local-card">' +
+        '<ul class="ltypes">' + types.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<div class="link-stack">' +
+          '<a class="ask-btn" href="https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52005M.do" target="_blank" rel="noopener">🏛️ 복지로에서 내 동네 지원금 찾기</a>' +
+          '<a class="ask-btn alt" href="' + esc(naverLocal) + '" target="_blank" rel="noopener">🔎 네이버에서 “' + esc(region) + ' 출산지원금” 검색</a>' +
+          '<a class="ask-btn alt" href="https://plus.gov.kr/portal/benefitV2/" target="_blank" rel="noopener">✅ 정부24 혜택 찾기</a>' +
+        '</div>' +
+        '<p class="ask-note">' + esc(region) + ' 기준으로 새 창에서 공식 사이트가 열려요. 복지로 ‘복지서비스 찾기’에서 지역·대상을 고르거나, 네이버 검색으로 ' + esc(sido) + ' 지자체 공고를 함께 확인해 보세요.</p>' +
+        saved +
+        '<div class="ladd">' +
+          '<label class="flabel" for="localName">직접 추가하기</label>' +
+          '<input type="text" id="localName" maxlength="40" placeholder="지원금 이름 (예: ○○구 출산장려금)" autocomplete="off">' +
+          '<div class="row2"><input type="text" id="localAmount" maxlength="24" placeholder="금액 (예: 100만 원)" autocomplete="off"><input type="text" id="localWhere" maxlength="30" placeholder="신청처 (예: 주민센터)" autocomplete="off"></div>' +
+          '<input type="text" id="localNote" maxlength="80" placeholder="기한·조건 메모 (선택)" autocomplete="off">' +
+          '<p class="err" id="localErr" role="alert" hidden></p>' +
+          '<button type="button" class="btn-key" id="localAddBtn">＋ 지역 지원금 추가</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="sec-note">지역 지원금은 <span class="st st-local">지역별 상이</span> — 정확한 금액은 신청 시점의 복지로·지자체 공고를 확인해 주세요. 공식 사이트는 꿀팁·FAQ 탭에서 바로 갈 수 있어요.</p>';
+  }
+
+  /* ---------- 시기별 할 일 탭 ---------- */
+  function stageItems(st, twins) {
+    var out = [];
+    SEC_ORDER.forEach(function (sec) {
+      st.sections[sec].forEach(function (it) { out.push({ id: it[0], t: it[1], sec: sec, twin: false }); });
+      if (twins && st.twins) {
+        st.twins.forEach(function (it) { if (it[1] === sec) out.push({ id: it[0], t: it[2], sec: sec, twin: true }); });
+      }
+    });
+    return out;
+  }
+
+  function renderTimeline() {
+    var el = document.getElementById('panel-timeline');
+    var p = profile;
+    var cur = computeCurrent(p);
+    var eff = effectiveStage(p);
+    var effIdx = STAGE_INDEX[eff];
+    if (ui.openStage === undefined || ui.openStage === null) ui.openStage = eff;
+    if (ui.openStage !== null && STAGE_INDEX[ui.openStage] === undefined) ui.openStage = eff;
+    var twins = (parseInt(p.fetus, 10) || 1) > 1;
+    var html = '';
+
+    var curStage = cur ? STAGES[STAGE_INDEX[cur.stageId]] : null;
+    html += '<div class="tl-now"><p>' + (cur
+      ? '지금 시기: <b>' + esc(curStage.name) + '</b> (' + esc(cur.label) + ')'
+      : '날짜를 넣으면 지금 시기를 자동으로 골라요. 아래에서 원하는 시기부터 시작해 보세요.') +
+      '</p><button type="button" class="btn-soft" data-open-profile>시작 시기 바꾸기</button></div>';
+
+    if (effIdx > 0) {
+      html += '<button type="button" class="earlier-btn" id="earlierBtn" aria-expanded="' + (ui.showEarlier ? 'true' : 'false') + '">' +
+        '<span>이전 단계 보기 (' + effIdx + '단계)</span><span>' + (ui.showEarlier ? '접기 ▴' : '펼치기 ▾') + '</span></button>';
+    }
+
+    STAGES.forEach(function (st, idx) {
+      if (idx < effIdx && !ui.showEarlier) return;
+      var open = ui.openStage === st.id;
+      var items = stageItems(st, twins);
+      var total = items.length;
+      var done = 0;
+      items.forEach(function (it) { if (checks.has(it.id)) done++; });
+      var pct = total ? Math.round(done / total * 100) : 0;
+      var isNow = !!(cur && cur.stageId === st.id);
+      var hasTwins = twins && st.twins && st.twins.length > 0;
+
+      html += '<div class="stage' + (open ? ' open' : '') + '" data-stage="' + st.id + '">' +
+        '<button type="button" class="stage-head" data-toggle-stage="' + st.id + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="stage-title"><b>' + esc(st.name) + '</b><small>' + esc(st.range) + (hasTwins ? ' · 다태아 맞춤 포함' : '') + '</small></span>' +
+          '<span class="stage-right">' + (isNow ? '<span class="badge-now">지금</span>' : '') + '<span class="stage-prog">' + done + '/' + total + '</span><span class="chev"></span></span>' +
+        '</button>' +
+        '<div class="stage-body"' + (open ? '' : ' hidden') + '>' +
+          '<div class="prog"><div class="bar"><i style="width:' + pct + '%"></i></div><span>' + pct + '%</span></div>' +
+          (hasTwins ? '<p class="twin-note">쌍둥이 맞춤 팁이 함께 표시돼요 — 고위험 산모 관리·산후도우미 우선 예약·2세트 준비를 챙겨 보세요.</p>' : '') +
+          SEC_ORDER.map(function (sec) {
+            var list = items.filter(function (it) { return it.sec === sec; });
+            if (!list.length) return '';
+            return '<div class="tl-sec"><h4>' + esc(SEC_TITLES[sec]) + '</h4><div class="chk-list">' +
+              list.map(function (it) { return chkLabel(it.id, esc(it.t), it.twin ? '<span class="badge-twin">다태아 맞춤</span>' : ''); }).join('') +
+              '</div></div>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    });
+
+    el.innerHTML = html;
+  }
+
+  function scrollToOpenStage() {
+    var eff = effectiveStage(profile);
+    var effIdx = STAGE_INDEX[eff];
+    if (effIdx <= 0) { window.scrollTo(0, 0); return; }
+    var op = document.querySelector('#panel-timeline .stage.open');
+    if (!op) return;
+    var y = op.getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo(0, Math.max(0, y));
+  }
+
+  /* ---------- 준비물 탭 ---------- */
+  var CHECK_PIC_EMOJI = { 'suitcase': '🧳', 'baby-bottle': '🍼', 'kids-table': '🥣', 'bathtub': '🛁', 'bed': '🛏️', 'stroller': '🚼', 'clothes-rack': '👕' };
+
+  function renderChecklist() {
+    var el = document.getElementById('panel-checklist');
+    var fetus = Math.min(3, Math.max(1, parseInt(profile.fetus, 10) || 1));
+    var twins = fetus > 1;
+    var mulLabel = '×' + fetus + ' 권장';
+    var html = '';
+
+    var totalAll = 0, doneAll = 0;
+    CHECK_CATS.forEach(function (cat) {
+      cat.items.forEach(function (it) { totalAll++; if (checks.has(it[0])) doneAll++; });
+      if (twins) cat.twins.forEach(function (it) { totalAll++; if (checks.has(it[0])) doneAll++; });
+      customs.forEach(function (cu) { if (cu.cat === cat.id) { totalAll++; if (checks.has('custom_' + cu.id)) doneAll++; } });
+    });
+    var pctAll = totalAll ? Math.round(doneAll / totalAll * 100) : 0;
+
+    html += '<div class="ck-sum"><h2>준비물 체크리스트</h2>' +
+      '<p>필수만 모았어요.' + (twins ? ' ' + (fetus === 2 ? '쌍둥이' : '세쌍둥이') + ' 선택 — 소모품·기본품에 ' + mulLabel + ' 배지가 붙어요.' : '') + ' 안 사도 되는 것은 맨 아래에서 확인하세요.</p>' +
+      '<div class="prog" style="margin-top:10px"><div class="bar"><i style="width:' + pctAll + '%"></i></div><span>' + doneAll + '/' + totalAll + '</span></div></div>';
+
+    html += '<div class="card ck-add">' +
+      '<p class="flabel">내가 추가할 준비물</p>' +
+      '<div class="sel-wrap"><select id="customCat" aria-label="준비물 카테고리">' +
+        CHECK_CATS.map(function (cat) { return '<option value="' + cat.id + '">' + esc(cat.name) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="ck-add-row"><input type="text" id="customText" maxlength="40" placeholder="예: 손톱가위·보온병" autocomplete="off"><button type="button" class="btn-key" id="customAddBtn">＋ 추가</button></div>' +
+      '<p class="err" id="customErr" role="alert" hidden></p>' +
+      '</div>';
+
+    html += '<div class="ckgrid">';
+    CHECK_CATS.forEach(function (cat) {
+      var list = cat.items.map(function (it) { return { id: it[0], t: it[1], mul: !!it[2], twin: false, custom: null }; });
+      if (twins) cat.twins.forEach(function (it) { list.push({ id: it[0], t: it[1], mul: false, twin: true, custom: null }); });
+      customs.forEach(function (cu) { if (cu.cat === cat.id) list.push({ id: 'custom_' + cu.id, t: cu.text, mul: false, twin: false, custom: cu }); });
+      var done = 0;
+      list.forEach(function (it) { if (checks.has(it.id)) done++; });
+      var closed = !!ui.closedCats[cat.id];
+      html += '<div class="ck-cat' + (closed ? ' closed' : '') + '">' +
+        '<button type="button" class="ck-head" data-toggle-cat="' + cat.id + '" aria-expanded="' + (closed ? 'false' : 'true') + '">' +
+          '<span class="pic emoji" aria-hidden="true">' + (CHECK_PIC_EMOJI[cat.pic] || '🧸') + '</span>' +
+          '<h3>' + esc(cat.name) + '</h3>' +
+          '<span class="stage-prog">' + done + '/' + list.length + '</span><span class="chev"></span>' +
+        '</button>' +
+        '<div class="ck-body"' + (closed ? ' hidden' : '') + '>' +
+          list.map(function (it) {
+            var extra = '';
+            if (it.mul && twins) extra += '<span class="mul-tag">' + mulLabel + '</span>';
+            if (it.twin) extra += '<span class="badge-twin">쌍둥이 맞춤</span>';
+            if (it.custom) {
+              return '<div class="ck-custom-row">' + chkLabel(it.id, esc(it.t), '<span class="badge-twin">내 항목</span>') +
+                '<button type="button" class="del-mini" data-del-custom="' + esc(it.custom.id) + '" aria-label="' + esc(it.t) + ' 삭제">✕</button></div>';
+            }
+            return chkLabel(it.id, esc(it.t), extra);
+          }).join('') +
+        '</div>' +
+      '</div>';
+    });
+    html += '</div>';
+
+    html += '<div class="nobuy">' +
+      '<h3>꼭 안 사도 되는 것 · 대여/중고 팁</h3>' +
+      '<p class="nb-sub">급한 것만 먼저 — 나머지는 아기와 함께 살아가며 사도 돼요.</p>' +
+      '<ul>' + NOT_BUY.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> — ' + esc(x[1]) + '</li>'; }).join('') + '</ul>' +
+      '<p class="nb-sub" style="margin-top:10px">대여·중고 팁</p>' +
+      '<ul>' + RENT_TIPS.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      '</div>';
+
+    el.innerHTML = html;
+  }
+
+  /* ---------- 나들이·행사 탭 ---------- */
+  var OUTING_AGES = [
+    {
+      id: 'preg', emoji: '🤰', name: '임신·태교', range: '임신 준비 ~ 출산 전',
+      types: [
+        ['실내', '박물관·미술관 상설전시 — 대부분 무료, 평일 낮이 한산해요'],
+        ['실내', '공공도서관 북카페·태교 독서 (무료)'],
+        ['실내', '육아종합지원센터 임신·부모교육 (무료, 예약제)'],
+        ['야외', '출산 병원 가는 길·집 근처 공원 산책로 미리 걸어 보기']
+      ],
+      tips: [
+        '걷기 편한 신발·물·간식 챙기고, 오래 서 있는 줄은 피해요',
+        '앉을 자리·화장실·엘리베이터가 있는 곳 위주로 골라요',
+        '의사에게 이동·활동 제한을 들었다면 실내 위주로 짧게',
+        '예약 프로그램은 임신 주수와 주차 가능 여부를 먼저 확인해요'
+      ],
+      twins: '쌍둥이 임신은 활동 제한이 잦아요 — 먼 곳보다 가까운 실내 위주로, 다니는 병원의 응급실 위치를 미리 알아 두세요.'
+    },
+    {
+      id: 'baby', emoji: '🍼', name: '영아 0~12개월', range: '신생아 ~ 돌 전',
+      types: [
+        ['실내', '육아종합지원센터 장난감도서관·놀이체험실 (무료~저렴, 회원가입)'],
+        ['실내', '공공도서관 북스타트·아기 책놀이 프로그램 (무료)'],
+        ['실내', '수유실·기저귀 갈이대가 있는 대형몰·백화점 (짧게)'],
+        ['야외', '집 근처 공원 그늘 산책 — 30분~1시간이면 충분해요'],
+        ['야외', '유모차로 갈 수 있는 유아숲체험원 짧은 코스']
+      ],
+      tips: [
+        '수유실·기저귀 갈이대가 있는 곳인지 먼저 확인해요',
+        '계단·좁은 실내는 유모차보다 아기띠가 편해요',
+        '예방접종 당일·다음 날, 37.5℃ 이상 열이 있으면 외출은 쉬어요',
+        '생후 2개월 미만은 사람 많은 실내는 피해요',
+        '보건소·도서관·육아종합지원센터 프로그램은 대부분 무료예요'
+      ],
+      twins: '쌍둥이는 보호자 2명이 편해요 — 쌍둥이 유모차 폭이 엘리베이터·출입문을 지나는지, 수유실에 두 아이 자리가 있는지 미리 확인하세요.'
+    },
+    {
+      id: 'toddler', emoji: '🧸', name: '유아 1~6세', range: '걷기 시작 ~ 취학 전',
+      types: [
+        ['실내', '국립어린이박물관·국립중앙박물관 어린이박물관 (무료~저렴, 사전 예약 필수)'],
+        ['실내', '육아종합지원센터 놀이체험실·장난감도서관 (무료~저렴)'],
+        ['실내', '어린이청소년도서관·작은도서관 그림책 프로그램 (무료)'],
+        ['야외', '유아숲체험원·근린공원 모래놀이터·여름 물놀이터'],
+        ['실내·야외', '지자체 가족축제·키즈 체험부스 (무료 행사가 많아요)']
+      ],
+      tips: [
+        '인기 체험관은 온라인 사전 예약 필수 — 36개월 미만도 인원 예약해요',
+        '아이 체력에 맞춰 2~3시간, 하루에 한 가지 일정만 잡아요',
+        '여벌옷·물티슈·간식·물은 기본으로 챙겨요',
+        '미세먼지·한파·폭염이면 실내로 바꿔요 (대기질 먼저 확인)',
+        '유모차 대여·보관소가 있는지 확인해요'
+      ],
+      twins: '쌍둥이는 한 어른이 두 아이를 봐야 해요 — 쌍둥이 유모차 폭(70~80cm대)이 엘리베이터·문을 지나는지, 예약 시 두 아이 모두 등록하는지, 수유실·쉬는 곳이 가까운지 확인하세요.'
+    },
+    {
+      id: 'school', emoji: '🎒', name: '초등 6~12세', range: '취학 ~ 만 12세',
+      types: [
+        ['실내', '박물관·과학관·미술관 어린이 프로그램·주말 가족교육 (무료~저렴, 예약)'],
+        ['실내', '공공도서관 방학 특강·독서 교실 (무료)'],
+        ['야외', '숲나들이 숲체험·자연휴양림 당일 코스 (저렴)'],
+        ['야외', '지자체 축제·체험부스·스탬프 투어 (무료 행사 많아요)'],
+        ['야외', '자전거·인라인 놀이터, 집 근처 둘레길']
+      ],
+      tips: [
+        '방학 특강은 접수 시작일이 빠르니 기관 공지를 먼저 봐요',
+        '무료 프로그램도 사전 신청이 필수인 경우가 많아요',
+        '축제는 주차·혼잡을 피해 대중교통이나 이른 시간에 가요',
+        '공룡·우주·과학·미술처럼 아이 관심사로 골라요',
+        '여름엔 물놀이터, 겨울엔 실내 과학관이 좋아요'
+      ],
+      twins: '쌍둥이는 같은 프로그램을 원할 수도, 다른 관심사를 가질 수도 있어요 — 같은 반·다른 반 신청이 되는지 접수 전에 확인하세요.'
+    }
+  ];
+
+  var OUTING_SITES = [
+    { name: '중앙육아종합지원센터', desc: '전국 장난감도서관·놀이체험실·부모교육 안내', url: 'https://central.childcare.go.kr/ccef/main.jsp', go: 'central.childcare.go.kr ↗' },
+    { name: '국립어린이박물관', desc: '세종 · 어린이 전용 전시·체험 (사전 예약 필수)', url: 'https://child.nmcik.or.kr/', go: 'child.nmcik.or.kr ↗' },
+    { name: '국립중앙박물관 어린이박물관', desc: '서울 용산 · 관람료 무료, 온라인 관람 예약', url: 'https://www.museum.go.kr/CHILD/main/index.do', go: 'museum.go.kr/CHILD ↗' },
+    { name: '대한민국 구석구석', desc: '전국 축제·가볼 만한 곳·체험 검색', url: 'https://korean.visitkorea.or.kr/main/main.do', go: 'visitkorea.or.kr ↗' },
+    { name: '국립어린이청소년도서관', desc: '어린이 자료·독서문화 프로그램 (무료)', url: 'https://www.nlcy.go.kr/NLCY/main/index.do', go: 'nlcy.go.kr ↗' },
+    { name: '숲나들이', desc: '산림청 · 자연휴양림·숲체험 프로그램 예약', url: 'https://www.foresttrip.go.kr/main.do?hmpgId=FRIP', go: 'foresttrip.go.kr ↗' }
+  ];
+
+  var OUTING_CHECKS = [
+    ['out_1', '예약·운영시간·휴관일 확인 (월요일 쉬는 곳이 많아요)'],
+    ['out_2', '유모차·아기띠·카시트 중 오늘 이동 수단 정하기'],
+    ['out_3', '기저귀·여벌옷·물티슈·간식·물 챙기기'],
+    ['out_4', '수유실·기저귀 갈이대·엘리베이터 위치 미리 보기'],
+    ['out_5', '날씨·미세먼지 확인 — 심하면 실내 플랜B'],
+    ['out_6', '주차·막히는 시간 피해 출발하기']
+  ];
+
+  function safeHttpUrl(u) {
+    u = String(u == null ? '' : u).trim();
+    if (!/^https?:\/\/\S+$/i.test(u)) return '';
+    return u.slice(0, 600);
+  }
+
+  function pickText(obj, keys, max) {
+    for (var i = 0; i < keys.length; i++) {
+      var v = obj[keys[i]];
+      if (v !== undefined && v !== null && String(v).trim() !== '') return String(v).trim().slice(0, max);
+    }
+    return '';
+  }
+
+  function normEventType(s) {
+    s = String(s || '').toLowerCase();
+    var hasIn = /실내|indoor/.test(s);
+    var hasOut = /야외|실외|outdoor/.test(s);
+    if (hasIn && hasOut) return 'both';
+    if (hasIn) return 'indoor';
+    if (hasOut) return 'outdoor';
+    return '';
+  }
+
+  function normalizeEvent(x) {
+    if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
+    var title = pickText(x, ['title', 'name', '제목', '행사명', 'event'], 80);
+    if (!title) return null;
+    return {
+      title: title,
+      date: pickText(x, ['date', 'when', 'period', '날짜', '기간', '일시'], 60),
+      place: pickText(x, ['place', 'location', 'venue', 'where', '장소', '주소'], 70),
+      cost: pickText(x, ['cost', 'fee', 'price', 'admission', '비용', '요금', '입장료'], 40),
+      age: pickText(x, ['age', 'target', 'ages', '추천연령', '추천 연령', '대상'], 40),
+      type: normEventType(pickText(x, ['type', 'indoor', '실내야외', '실내/야외', '구분'], 24)),
+      note: pickText(x, ['note', 'memo', 'desc', 'description', '메모', '설명'], 140),
+      link: safeHttpUrl(pickText(x, ['link', 'url', 'official', '공식', '홈페이지', '안내'], 600)),
+      map: safeHttpUrl(pickText(x, ['map', 'mapLink', 'mapUrl', '지도', '길찾기', '지도링크'], 600))
+    };
+  }
+
+  function loadEvents() {
+    events = [];
+    eventsText = '';
+    var raw = store.get(LS_EVENTS);
+    if (raw == null) return;
+    raw = String(raw).trim();
+    if (!raw) return;
+    var parsed;
+    try { parsed = JSON.parse(raw); } catch (e) { parsed = undefined; }
+    if (typeof parsed === 'string' && parsed.trim()) raw = parsed.trim();
+    var arr = null;
+    if (Array.isArray(parsed)) arr = parsed;
+    else if (parsed && typeof parsed === 'object') {
+      if (Array.isArray(parsed.events)) arr = parsed.events;
+      else if (Array.isArray(parsed.items)) arr = parsed.items;
+      else if (Array.isArray(parsed.list)) arr = parsed.list;
+    }
+    if (arr) {
+      arr.forEach(function (x) { var e = normalizeEvent(x); if (e) events.push(e); });
+      if (events.length) { events = events.slice(0, 30); return; }
+      if (!arr.length) return;
+    }
+    eventsText = raw.slice(0, 4000);
+  }
+
+  function saveEvents() {
+    store.set(LS_EVENTS, JSON.stringify(events));
+  }
+
+  function deleteEvent(idx) {
+    var i = parseInt(idx, 10);
+    if (isNaN(i) || i < 0 || i >= events.length) return;
+    events.splice(i, 1);
+    saveEvents();
+    renderOuting();
+    toast('행사를 지웠어요');
+  }
+
+  function addEvent() {
+    var titleEl = document.getElementById('evTitle');
+    var err = document.getElementById('evErr');
+    if (!titleEl) return;
+    var title = String(titleEl.value || '').trim();
+    if (!title) { showErr(err, '행사·나들이 이름을 입력해 주세요.'); titleEl.focus(); return; }
+    if (events.length >= 30) { showErr(err, '행사·나들이는 30개까지 저장할 수 있어요.'); return; }
+    var dateEl = document.getElementById('evDate');
+    var placeEl = document.getElementById('evPlace');
+    var linkEl = document.getElementById('evLink');
+    events.push({
+      title: title.slice(0, 80),
+      date: String(dateEl ? dateEl.value : '').trim().slice(0, 60),
+      place: String(placeEl ? placeEl.value : '').trim().slice(0, 70),
+      cost: '', age: '', type: '', note: '',
+      link: safeHttpUrl(linkEl ? linkEl.value : ''),
+      map: ''
+    });
+    saveEvents();
+    renderOuting();
+    toast('행사·나들이에 추가했어요');
+  }
+
+  function outingGroupOf(eff, hasStage) {
+    if (!hasStage) return '';
+    if (/^preg/.test(eff)) return 'preg';
+    if (eff === 'newborn' || eff === 'm2_6' || eff === 'm7_12') return 'baby';
+    if (eff === 'y1_3' || eff === 'y4_6') return 'toddler';
+    return 'school';
+  }
+
+  function renderEventCard(ev, i) {
+    var typeLabel = ev.type === 'indoor' ? '실내' : (ev.type === 'outdoor' ? '야외' : (ev.type === 'both' ? '실내·야외' : ''));
+    var typeCls = ev.type === 'indoor' ? 'indoor' : (ev.type === 'outdoor' ? 'outdoor' : 'both');
+    var isFree = /무료|0원/.test(ev.cost || '');
+    var tags = '';
+    if (typeLabel) tags += '<span class="ev-tag ' + typeCls + '">' + typeLabel + '</span>';
+    if (isFree) tags += '<span class="ev-tag free">무료</span>';
+    var meta = '';
+    if (ev.date) meta += '<span><span class="k">날짜</span><span class="v">' + esc(ev.date) + '</span></span>';
+    if (ev.place) meta += '<span><span class="k">장소</span><span class="v">' + esc(ev.place) + '</span></span>';
+    if (ev.cost) meta += '<span><span class="k">비용</span><span class="v">' + esc(ev.cost) + '</span></span>';
+    if (ev.age) meta += '<span><span class="k">추천 연령</span><span class="v">' + esc(ev.age) + '</span></span>';
+    var links = '';
+    if (ev.link) links += '<a class="ev-link" href="' + esc(ev.link) + '" target="_blank" rel="noopener">공식 안내 ↗</a>';
+    if (ev.map) links += '<a class="ev-link map" href="' + esc(ev.map) + '" target="_blank" rel="noopener">지도 보기 ↗</a>';
+    return '<article class="ev-card">' +
+      '<button type="button" class="ev-del" data-del-event="' + i + '" aria-label="' + esc(ev.title) + ' 지우기">✕</button>' +
+      (tags ? '<div class="ev-tags">' + tags + '</div>' : '') +
+      '<h3>' + esc(ev.title) + '</h3>' +
+      (meta ? '<div class="ev-meta">' + meta + '</div>' : '') +
+      (ev.note ? '<p class="ev-note">' + esc(ev.note) + '</p>' : '') +
+      (links ? '<div class="ev-links">' + links + '</div>' : '') +
+      '</article>';
+  }
+
+  function renderOuting() {
+    var el = document.getElementById('panel-outing');
+    if (!el) return;
+    var p = profile;
+    var cur = computeCurrent(p);
+    var eff = effectiveStage(p);
+    var hasStage = !!parseDate(p.birthDate) || p.startStage !== 'auto';
+    var group = outingGroupOf(eff, hasStage);
+    var sido = SIDO_LIST.indexOf(p.sido) >= 0 ? p.sido : '서울';
+    var district = p.district || '';
+    var twins = (parseInt(p.fetus, 10) || 1) > 1;
+    var ag = null;
+    for (var a = 0; a < OUTING_AGES.length; a++) if (OUTING_AGES[a].id === group) ag = OUTING_AGES[a];
+    var agName = ag ? ag.name : '';
+    var cname = childNameOf(p);
+    var kid = cname || '아이';
+    var ageChip = hasStage ? (agName + (cur ? ' · ' + cur.label : '')) : ((cname ? '' : '아이 ') + '나이 미입력');
+    var region = p.sido + (district ? ' ' + district : '');
+    var ageKey = hasStage ? ({ preg: '임산부 태교', baby: '아기 0~12개월', toddler: '유아 1~6세', school: '초등 아이' }[group] || '아이') : '아이';
+    var visitUrl = 'https://korean.visitkorea.or.kr/search/search_list.do?keyword=' + encodeURIComponent(region + ' ' + ageKey + ' 행사 나들이');
+    var naverUrl = 'https://search.naver.com/search.naver?query=' + encodeURIComponent(region + ' ' + ageKey + ' 이번 주 행사 나들이');
+    var html = '';
+
+    html += '<div class="sec-h"><h2>🎡 우리 동네 나들이·행사</h2><span class="st st-local">지역별 상이</span></div>' +
+      '<p class="sec-note">이번 주 ' + esc(withJosa(kid, '과', '와')) + ' 가 볼 행사·체험·나들이를 내 동네 기준으로 채워 보세요. 비어 있어도 아래 공식 누리집에서 전국 행사를 바로 찾을 수 있어요.</p>';
+    html += '<div class="card ev-hero">' +
+      '<div class="ev-ctx">' +
+        '<span class="ev-chip' + (district ? '' : ' miss') + '">📍 ' + esc(sido) + (district ? ' ' + esc(district) : ' · 동네 미입력') + '</span>' +
+        '<span class="ev-chip' + (hasStage ? '' : ' miss') + '">👶 ' + esc(cname ? cname + ' · ' + ageChip : ageChip) + '</span>' +
+        (twins ? '<span class="ev-chip twin">👯 다태아 맞춤 ON</span>' : '') +
+      '</div>' +
+      '<div class="link-stack">' +
+        '<a class="ask-btn" href="' + esc(visitUrl) + '" target="_blank" rel="noopener">🗺️ 대한민국 구석구석에서 행사·나들이 찾기</a>' +
+        '<a class="ask-btn alt" href="' + esc(naverUrl) + '" target="_blank" rel="noopener">🔎 네이버에서 “' + esc(region) + ' ' + esc(ageKey) + '” 행사·나들이 검색</a>' +
+      '</div>' +
+      '<p class="ask-note">' + esc(region) + (hasStage ? ' · ' + esc(agName) : '') + ' 기준으로 새 창에서 검색 결과가 열려요. 마음에 드는 행사는 아래 “내 행사·나들이 직접 추가”로 이 기기에 저장해 둘 수 있어요.</p>';
+    if (!district || !hasStage) {
+      var need = [];
+      if (!district) need.push('동네(시·군·구)');
+      if (!hasStage) need.push((cname || '아이') + ' 나이(출산 예정일·시작 시기)');
+      html += '<div class="ev-hint"><span>' + esc(need.join(' · ')) + '를 넣으면 더 정확하게 찾아요.</span><button type="button" data-open-profile>내 정보 입력</button></div>';
+    }
+    if (events.length) {
+      html += '<div class="ev-saved-head"><b>내 행사·나들이</b><span>' + events.length + '개</span></div>' +
+        '<div class="ev-list">' + events.map(renderEventCard).join('') + '</div>' +
+        '<p class="ask-note">저장한 행사·나들이는 이 기기에만 보관돼요 · 지난 일정은 ✕로 지울 수 있어요. 가기 전 날짜·운영시간은 공식 안내에서 한 번 더 확인하세요.</p>';
+    } else if (eventsText) {
+      html += '<div class="ev-text-card"><p class="ev-raw">' + esc(eventsText) + '</p></div>';
+    } else {
+      html += '<p class="ev-empty">아직 저장한 행사·나들이가 없어요. 위 버튼으로 ' + esc(region) + ' 기준 공식 사이트에서 찾아보거나, 아래에서 직접 추가해 보세요.</p>';
+    }
+    html += '</div>';
+
+    html += '<div class="card ev-add">' +
+      '<label class="flabel" for="evTitle">내 행사·나들이 직접 추가</label>' +
+      '<input type="text" id="evTitle" maxlength="60" placeholder="행사·나들이 이름 (예: ○○구 아기놀이터)" autocomplete="off">' +
+      '<div class="row2"><input type="text" id="evDate" maxlength="40" placeholder="날짜·기간 (예: 12/28~1/3)" autocomplete="off"><input type="text" id="evPlace" maxlength="40" placeholder="장소 (예: ○○육아종합지원센터)" autocomplete="off"></div>' +
+      '<input type="text" id="evLink" maxlength="300" placeholder="안내 링크 (https://… 선택)" autocomplete="off">' +
+      '<p class="err" id="evErr" role="alert" hidden></p>' +
+      '<button type="button" class="btn-key" id="evAddBtn">＋ 행사·나들이 추가</button>' +
+      '</div>';
+
+    html += '<div class="sec-h"><h2>전국 공식 나들이·행사·체험 포털</h2></div>' +
+      '<p class="sec-note">지역 축제와 무료 체험 일정은 아래 공식 누리집에서 확인할 수 있어요.</p>' +
+      '<div class="site-grid">' + OUTING_SITES.map(function (s) {
+        return '<a class="site" href="' + esc(s.url) + '" target="_blank" rel="noopener"><b>' + esc(s.name) + '</b><span>' + esc(s.desc) + '</span><span class="go">' + esc(s.go) + '</span></a>';
+      }).join('') + '</div>';
+
+    html += '<div class="sec-h"><h2>연령별 추천 나들이 &amp; 외출 팁</h2>' +
+      (hasStage && agName ? '<span class="now-stage">' + esc(agName) + '</span>' : '') + '</div>' +
+      '<p class="sec-note">' + (hasStage
+        ? '지금 단계(' + esc(cur ? cur.label : agName) + ')에 맞는 카드를 맨 위에 펼쳐 두었어요. 실내/야외와 무료·예약 여부를 확인해 보세요.'
+        : '출산 예정일이나 시작 시기를 넣으면 ' + esc(cname || '우리 아이') + ' 나이에 맞는 나들이 팁을 맨 위에 강조해 드려요.') + '</p>';
+    OUTING_AGES.forEach(function (g) {
+      var isNow = group === g.id;
+      html += '<details class="age-card"' + (isNow ? ' open' : '') + '>' +
+        '<summary>' +
+          '<span class="age-sum"><b>' + g.emoji + ' ' + esc(g.name) + '</b><small>' + esc(g.range) + (isNow && cur ? ' · ' + esc(cur.label) : '') + '</small></span>' +
+          (isNow ? '<span class="badge-now">지금</span>' : '') +
+          (twins ? '<span class="badge-twin">다태아 맞춤</span>' : '') +
+        '</summary>' +
+        '<div class="age-body">' +
+          '<div class="age-sec"><h4>추천 나들이 유형</h4><ul class="age-list">' +
+            g.types.map(function (t) {
+              var cls = t[0] === '실내' ? 'indoor' : (t[0] === '야외' ? 'outdoor' : 'both');
+              return '<li><span class="age-type"><span class="ev-tag ' + cls + '">' + esc(t[0]) + '</span><span>' + esc(t[1]) + '</span></span></li>';
+            }).join('') +
+          '</ul></div>' +
+          '<div class="age-sec"><h4>외출 체크팁</h4><ul class="age-list">' +
+            g.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+          '</ul></div>' +
+          (twins ? '<p class="twin-note">👯 ' + esc(g.twins) + '</p>' : '') +
+        '</div>' +
+      '</details>';
+    });
+
+    html += '<div class="sec-h"><h2>외출 전 3초 체크</h2></div>' +
+      '<div class="chk-card">' + OUTING_CHECKS.map(function (it) { return chkLabel(it[0], esc(it[1])); }).join('') + '</div>';
+
+    html += '<p class="footnote">※ 행사·프로그램 일정과 요금은 기관 사정으로 바뀔 수 있어요. 방문 전 공식 누리집에서 운영시간·휴관일·예약 여부를 꼭 확인해 주세요. 이 앱은 특정 지역 정보를 미리 넣지 않고, 내 정보에 입력한 시·도·시·군·구를 기준으로만 찾아요.</p>';
+    el.innerHTML = html;
+  }
+
+  /* ---------- 상세 모달 ---------- */
+  function openDetail(id) {
+    var card = null;
+    for (var i = 0; i < lastCards.length; i++) if (lastCards[i].id === id) card = lastCards[i];
+    if (!card) return;
+    ui.detail = id;
+    var fetus = parseInt(profile.fetus, 10) || 1;
+    var html = '<div class="d-top"><span class="st ' + statusCls(card.status) + '">' + esc(statusLabel(card.status)) + '</span>' +
+      (card.est ? '<span class="st st-plan">예상(시행령 확인 필요)</span>' : '') +
+      '<span class="d-date">기준일 2026-12 · 기준 확인</span></div>' +
+      '<h2 id="detailTitle">' + esc(card.name) + '</h2>' +
+      '<p class="d-amt">' + esc(card.amount) + '</p>' +
+      '<p class="d-sub">' + esc(card.sub) + '</p>' +
+      '<dl class="d-list">' +
+        '<div><dt>대상</dt><dd>' + esc(card.target) + '</dd></div>' +
+        '<div><dt>계산 근거</dt><dd>' + esc(card.basis) + '</dd></div>' +
+        '<div><dt>지급 방식</dt><dd>' + esc(card.how) + '</dd></div>' +
+        '<div><dt>신청처</dt><dd>' + esc(card.where) + '</dd></div>' +
+        '<div><dt>신청 기한</dt><dd>' + esc(card.when) + '</dd></div>' +
+        '<div><dt>제출 서류 요약</dt><dd>' + esc(card.docs) + '</dd></div>' +
+      '</dl>' +
+      (card.note ? '<p class="d-note">' + esc(card.note) + '</p>' : '') +
+      (card.fetusNote && fetus > 1 && !(card.note && card.note.indexOf('다태아 세부 산정 기준') >= 0) ? '<p class="d-note">다태아 세부 산정 기준은 신청 시점 복지로·지자체 공고 확인</p>' : '') +
+      '<div class="d-src">' + (card.sources || []).map(function (s) {
+        return '<a class="src-link" href="' + esc(s.url) + '" target="_blank" rel="noopener"><span>공식 안내 보러 가기 ↗<small>' + esc(s.label) + '</small></span><span class="arr">↗</span></a>';
+      }).join('') + '</div>' +
+      '<p class="ask-note">출처는 공식 사이트에서 확인했어요(기준일 2026-12). 제도는 바뀔 수 있으니 신청 전 한 번 더 확인해 주세요.</p>';
+    var body = document.getElementById('detailBody');
+    body.innerHTML = html;
+    var modal = document.getElementById('detailModal');
+    modal.hidden = false;
+    var sheet = modal.querySelector('.sheet');
+    if (sheet) sheet.scrollTop = 0;
+  }
+  function closeDetail() {
+    ui.detail = null;
+    document.getElementById('detailModal').hidden = true;
+  }
+
+  /* ---------- 탭 ---------- */
+  var TAB_PANELS = { benefits: 'panel-benefits', timeline: 'panel-timeline', checklist: 'panel-checklist', outing: 'panel-outing', tips: 'panel-tips' };
+  var TAB_BTNS = { benefits: 'tabBenefits', timeline: 'tabTimeline', checklist: 'tabChecklist', outing: 'tabOuting', tips: 'tabTips' };
+  var TAB_BY_BTN = { tabBenefits: 'benefits', tabTimeline: 'timeline', tabChecklist: 'checklist', tabOuting: 'outing', tabTips: 'tips' };
+
+  function setTab(tab) {
+    if (!TAB_PANELS[tab]) tab = 'benefits';
+    ui.tab = tab;
+    Object.keys(TAB_PANELS).forEach(function (k) {
+      document.getElementById(TAB_PANELS[k]).hidden = k !== tab;
+      var b = document.getElementById(TAB_BTNS[k]);
+      b.setAttribute('aria-selected', k === tab ? 'true' : 'false');
+    });
+    if (tab === 'benefits') { renderBenefits(); window.scrollTo(0, 0); }
+    else if (tab === 'timeline') { renderTimeline(); scrollToOpenStage(); }
+    else if (tab === 'checklist') { renderChecklist(); window.scrollTo(0, 0); }
+    else if (tab === 'outing') { renderOuting(); window.scrollTo(0, 0); }
+    else { window.scrollTo(0, 0); }
+  }
+
+  function rerenderActiveTab() {
+    if (ui.tab === 'benefits') renderBenefits();
+    else if (ui.tab === 'timeline') renderTimeline();
+    else if (ui.tab === 'checklist') renderChecklist();
+    else if (ui.tab === 'outing') renderOuting();
+  }
+
+  /* ---------- 프로필 ---------- */
+  function openProfileCard() {
+    ui.profileOpen = true;
+    renderHeader();
+    var card = document.getElementById('profileCard');
+    if (card && card.scrollIntoView) card.scrollIntoView({ block: 'start' });
+  }
+
+  function afterProfileChange(fromDateOrStart) {
+    if (fromDateOrStart) {
+      ui.openStage = effectiveStage(profile);
+      ui.showEarlier = false;
+    }
+    if (ui.openStage === undefined || ui.openStage === null) ui.openStage = effectiveStage(profile);
+    syncForm();
+    renderHeader();
+    rerenderActiveTab();
+  }
+
+  function readProfilePatchFromForm() { /* syncForm handles the reverse direction */ }
+
+  function bindProfileForm() {
+    var form = document.getElementById('profileForm');
+    function handleDate(v) {
+      if (v === '' || parseDate(v)) {
+        if (profile.birthDate === v) return;
+        profile.birthDate = v;
+        if (v) profile.startStage = 'auto';
+        saveProfile();
+        afterProfileChange(true);
+      }
+    }
+    form.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.id === 'fBirth') handleDate(t.value);
+      else if (t.id === 'fSido') { profile.sido = SIDO_LIST.indexOf(t.value) >= 0 ? t.value : '서울'; saveProfile(); afterProfileChange(false); }
+      else if (t.id === 'fDistrict') { profile.district = String(t.value || '').trim().slice(0, 20); saveProfile(); afterProfileChange(false); }
+      else if (t.id === 'fChildName') { var cn = cleanChildName(t.value); if (profile.childName !== cn) { profile.childName = cn; saveProfile(); afterProfileChange(false); } else { syncForm(); } }
+      else if (t.id === 'fWork') { profile.work = ['employee', 'self', 'none'].indexOf(t.value) >= 0 ? t.value : 'employee'; saveProfile(); afterProfileChange(false); }
+      else if (t.id === 'fStart') {
+        var v = t.value;
+        profile.startStage = v === 'auto' ? 'auto' : (COARSE_TO_STAGE[v] || 'auto');
+        saveProfile();
+        ui.openStage = effectiveStage(profile);
+        ui.showEarlier = false;
+        syncForm(); renderHeader();
+        rerenderActiveTab();
+      }
+    });
+    form.addEventListener('input', function (e) {
+      if (e.target.id === 'fBirth' && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) && profile.birthDate !== e.target.value) {
+        handleDate(e.target.value);
+      }
+      if (e.target.id === 'fChildName') {
+        var liveName = String(e.target.value || '').slice(0, 20);
+        if (e.target.value !== liveName) e.target.value = liveName;
+        if (profile.childName !== liveName) { profile.childName = liveName; saveProfile(); renderHeader(); }
+      }
+    });
+    form.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-seg]') : null;
+      if (!btn) return;
+      var key = btn.dataset.seg, val = btn.dataset.val;
+      if (!key || profile[key] === val) return;
+      profile[key] = val;
+      saveProfile();
+      afterProfileChange(false);
+    });
+  }
+
+  /* ---------- 지역 지원금 / 내 항목 ---------- */
+  function showErr(el, msg) {
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.hidden = false; } else { el.textContent = ''; el.hidden = true; }
+  }
+
+  function addLocal() {
+    var nameEl = document.getElementById('localName');
+    var err = document.getElementById('localErr');
+    if (!nameEl) return;
+    var name = String(nameEl.value || '').trim();
+    if (!name) { showErr(err, '지원금 이름을 입력해 주세요.'); nameEl.focus(); return; }
+    if (locals.length >= 30) { showErr(err, '지역 지원금은 30개까지 저장할 수 있어요.'); return; }
+    var amountEl = document.getElementById('localAmount');
+    var whereEl = document.getElementById('localWhere');
+    var noteEl = document.getElementById('localNote');
+    locals.push({
+      name: name.slice(0, 80),
+      amount: String(amountEl ? amountEl.value : '').trim().slice(0, 40),
+      where: String(whereEl ? whereEl.value : '').trim().slice(0, 60),
+      note: String(noteEl ? noteEl.value : '').trim().slice(0, 160)
+    });
+    saveLocals();
+    renderBenefits();
+    toast('지역 지원금에 추가했어요');
+  }
+
+  function deleteLocal(idx) {
+    var i = parseInt(idx, 10);
+    if (isNaN(i) || i < 0 || i >= locals.length) return;
+    locals.splice(i, 1);
+    saveLocals();
+    renderBenefits();
+    toast('지역 지원금을 지웠어요');
+  }
+
+  function addCustom() {
+    var sel = document.getElementById('customCat');
+    var txt = document.getElementById('customText');
+    var err = document.getElementById('customErr');
+    if (!txt) return;
+    var text = String(txt.value || '').trim();
+    if (!text) { showErr(err, '준비물 이름을 입력해 주세요.'); txt.focus(); return; }
+    if (customs.length >= 60) { showErr(err, '항목은 60개까지 추가할 수 있어요.'); return; }
+    var id = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    customs.push({ id: id, cat: sel ? sel.value : CHECK_CATS[0].id, text: text.slice(0, 80) });
+    saveCustoms();
+    renderChecklist();
+    toast('준비물에 추가했어요');
+  }
+
+  function deleteCustom(id) {
+    var idx = -1;
+    for (var i = 0; i < customs.length; i++) if (customs[i].id === id) idx = i;
+    if (idx < 0) return;
+    customs.splice(idx, 1);
+    var chkId = 'custom_' + id;
+    if (checks.has(chkId)) { checks.delete(chkId); store.del(CHK_PREFIX + chkId); }
+    saveCustoms();
+    renderChecklist();
+    toast('내 항목을 지웠어요');
+  }
+
+  function refresh() {
+    reloadFromStorage();
+    if (ui.openStage && STAGE_INDEX[ui.openStage] === undefined) ui.openStage = null;
+    syncForm();
+    renderHeader();
+    renderBenefits();
+    renderTimeline();
+    renderChecklist();
+    renderOuting();
+    applyStaticChecks();
+    toast('지금 시각 기준으로 다시 계산했어요');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindGlobal() {
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t && t.matches && t.matches('input[data-chk]')) {
+        setChk(t.dataset.chk, t.checked);
+        if (ui.tab === 'benefits') renderBenefits();
+        else if (ui.tab === 'timeline') renderTimeline();
+        else if (ui.tab === 'checklist') renderChecklist();
+        else {
+          var lab = t.closest ? t.closest('.chk') : null;
+          if (lab) lab.classList.toggle('done', t.checked);
+        }
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+
+      var tabBtn = t.closest('.tab');
+      if (tabBtn && TAB_BY_BTN[tabBtn.id]) { setTab(TAB_BY_BTN[tabBtn.id]); return; }
+
+      if (t.closest('#refreshBtn')) { refresh(); return; }
+      if (t.closest('#profileToggle')) {
+        ui.profileOpen = !ui.profileOpen; renderHeader();
+        if (ui.profileOpen) { var pc = document.getElementById('profileCard'); if (pc && pc.scrollIntoView) pc.scrollIntoView({ block: 'start' }); }
+        return;
+      }
+      if (t.closest('#profileDone')) {
+        if (!parseDate(profile.birthDate) && profile.startStage === 'auto') { toast('출산 예정일을 입력하거나 시작 시기를 골라 주세요'); return; }
+        var cnDone = cleanChildName(profile.childName);
+        if (profile.childName !== cnDone) { profile.childName = cnDone; saveProfile(); }
+        ui.profileOpen = false; syncForm(); renderHeader(); rerenderActiveTab(); window.scrollTo(0, 0); toast('저장했어요 — 아래 화면에 바로 반영돼요'); return;
+      }
+      if (t.closest('[data-open-profile]')) { openProfileCard(); return; }
+      if (t.closest('#areaTipBtn')) {
+        var box = document.getElementById('areaTip'); var btn = document.getElementById('areaTipBtn');
+        if (box && btn) { var show = box.hidden; box.hidden = !show; btn.setAttribute('aria-expanded', show ? 'true' : 'false'); btn.textContent = show ? 'ⓘ 우대지역이란? (접기)' : 'ⓘ 우대지역이란?'; }
+        return;
+      }
+      if (t.closest('[data-close-modal]')) { closeDetail(); return; }
+      var holder = t.closest('[data-open-benefit]');
+      if (holder) { openDetail(holder.dataset.openBenefit); return; }
+      if (t.closest('#earlierBtn')) { ui.showEarlier = !ui.showEarlier; renderTimeline(); return; }
+      var stageBtn = t.closest('[data-toggle-stage]');
+      if (stageBtn) {
+        var sid = stageBtn.dataset.toggleStage;
+        ui.openStage = (ui.openStage === sid) ? null : sid;
+        renderTimeline();
+        return;
+      }
+      var catBtn = t.closest('[data-toggle-cat]');
+      if (catBtn) {
+        var cid = catBtn.dataset.toggleCat;
+        ui.closedCats[cid] = !ui.closedCats[cid];
+        renderChecklist();
+        return;
+      }
+      if (t.closest('#localAddBtn')) { addLocal(); return; }
+      var delL = t.closest('[data-del-local]');
+      if (delL) { deleteLocal(delL.dataset.delLocal); return; }
+      var delE = t.closest('[data-del-event]');
+      if (delE) { deleteEvent(delE.dataset.delEvent); return; }
+      if (t.closest('#evAddBtn')) { addEvent(); return; }
+      if (t.closest('#customAddBtn')) { addCustom(); return; }
+      var delC = t.closest('[data-del-custom]');
+      if (delC) { deleteCustom(delC.dataset.delCustom); return; }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !document.getElementById('detailModal').hidden) closeDetail();
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    var sel = document.getElementById('fSido');
+    sel.innerHTML = SIDO_LIST.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join('');
+    reloadFromStorage();
+    ui.profileOpen = !parseDate(profile.birthDate) && profile.startStage === 'auto';
+    ui.openStage = effectiveStage(profile);
+    syncForm();
+    renderHeader();
+    renderBenefits();
+    renderTimeline();
+    renderChecklist();
+    renderOuting();
+    applyStaticChecks();
+    setTab('benefits');
+    bindProfileForm();
+    bindGlobal();
+    window.__BG_READY = true;
+  }
+
+  /* 테스트·검증용 훅 (화면 동작과 무관) */
+  window.__BG = {
+    calcBenefits: calcBenefits,
+    computeCurrent: computeCurrent,
+    effectiveStage: effectiveStage,
+    expectedTotal: expectedTotal,
+    buildCards: buildCards,
+    getProfile: function () { return clone(profile); },
+    getChecks: function () { return Array.from(checks); },
+    getEvents: function () { return { list: clone(events), text: eventsText }; },
+    getLast: function () { return { calc: lastCalc, cards: lastCards }; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+<script>
+/* PWA: 오프라인 캐시 서비스 워커 등록 (http/https에서만, 실패해도 앱 동작에는 영향 없음) */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
