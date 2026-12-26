@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.mollaichie.yuganote",
+        "sha256_cert_fingerprints": ["33:D6:AD:67:E1:09:B3:F6:AC:3C:C0:2C:54:7B:1C:82:17:A5:E4:E2:F7:DF:B1:C6:7A:0D:96:B6:9B:6E:01:32"]
+      }
+    }]
